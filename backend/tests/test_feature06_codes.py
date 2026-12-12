@@ -49,7 +49,7 @@ def test_code_space_exhaustion_is_refused():
 
 def test_terminal_codes_free_their_slot():
     svc = _svc()
-    _, code = svc.issue("O1", "S1", 0.0)
+    svc.issue("O1", "S1", 0.0)
     svc.cancel("O1", 1.0, "order_cancelled")
     assert svc.get("O1").status == CodeStatus.CANCELLED
     assert svc.active_codes("S1") == []

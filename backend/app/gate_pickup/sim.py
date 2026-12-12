@@ -31,7 +31,7 @@ from __future__ import annotations
 import heapq
 import math
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import date
 from typing import Literal
 
@@ -653,9 +653,9 @@ def run_f06_simulation(
                 enforce_mandatory_break(r.rt, t, trip_safety_cfg)
                 if t >= r.rt.shift_end_min:
                     r.rt.availability_status = "offline"
-                elif r.rt.availability_status == "offline" and r.rt.shift_start_min <= t:
-                    r.rt.availability_status = "available"
-                elif r.rt.availability_status == "unavailable":
+                elif (
+                    r.rt.availability_status == "offline" and r.rt.shift_start_min <= t
+                ) or r.rt.availability_status == "unavailable":
                     r.rt.availability_status = "available"
 
         # 4. Pending rescues (Feature 04-style immediate in proposed modes, 15-min manual in baseline)
@@ -944,7 +944,16 @@ def _snapshot(t, orders, codes: VerificationCodeService, soc_world: SocietyWorld
         if o.is_priority and o.status in ("queued", "en_route"):
             lat, lon = graph.node_coords(o.node_id)
             prio.append({"order_id": o.order_id, "store_id": o.store_id, "lat": lat, "lon": lon, "status": o.status, "action": o.priority_action})
-    recent = sorted(codes.records(), key=lambda r: -(r.at_gate_at_min or r.created_at_min))[:40]
+    by_store_counts: dict[int, dict[str, int]] = {}
+    by_store_recent: dict[int, list] = {}
+    for rec in sorted(codes.records(), key=lambda r: -(r.at_gate_at_min or r.created_at_min)):
+        st = soc_world.societies[rec.society_id].dark_store_id
+        cnt = by_store_counts.setdefault(st, {s_.value: 0 for s_ in CodeStatus})
+        cnt[rec.status.value] += 1
+        lst = by_store_recent.setdefault(st, [])
+        if len(lst) < 15:
+            lst.append(rec)
+    recent = [r for lst in by_store_recent.values() for r in lst]
     return {
         "t_min": round(t, 2),
         "clock": f"{7 + int(t // 60):02d}:{int(t % 60):02d}",
@@ -953,7 +962,10 @@ def _snapshot(t, orders, codes: VerificationCodeService, soc_world: SocietyWorld
         "code_status_counts": codes.status_counts(),
         "gates_with_parcels": gates,
         "priority_orders_active": prio[:60],
-        "recent_codes": [codes.to_public_dict(r) for r in recent],
+        "code_status_counts_by_store": {str(k): v for k, v in sorted(by_store_counts.items())},
+        "recent_codes": [
+            {**codes.to_public_dict(r), "store_id": soc_world.societies[r.society_id].dark_store_id} for r in recent
+        ],
     }
 
 

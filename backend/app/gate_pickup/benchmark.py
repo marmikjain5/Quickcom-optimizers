@@ -38,6 +38,7 @@ SUMMARY_KEYS = (
     "cost_per_order_net_of_priority_fee_inr",
     "priority_fee_revenue_inr",
     "orders_per_rider_hour",
+    "orders_per_busy_rider_hour",
     "rider_utilization_pct",
     "avg_orders_per_trip",
     "avg_stops_per_trip",
@@ -288,14 +289,14 @@ def render_markdown(result: dict, latency: dict) -> str:
             "|---|" + "---:|" * len(result["modes"]),
         ]
 
-        def row(label, key, fmt="{:.2f}", std=True):
+        def row(label, key, fmt="{:.2f}", std=True, block=block, lines=lines):
             cells = []
             for mode in result["modes"]:
                 s = block["modes"][mode][key]
-                cells.append((fmt.format(s["mean"]) + (f" +/- {s['std']:.2f}" if std else "")))
+                cells.append(fmt.format(s["mean"]) + (f" +/- {s['std']:.2f}" if std else ""))
             lines.append(f"| {label} | " + " | ".join(cells) + " |")
 
-        def crow(label, cls, key, fmt="{:.2f}"):
+        def crow(label, cls, key, fmt="{:.2f}", block=block, lines=lines):
             cells = []
             for mode in result["modes"]:
                 s = block["modes"][mode]["delivery_by_class"][cls]
@@ -315,6 +316,7 @@ def render_markdown(result: dict, latency: dict) -> str:
         row("Cost per order, gross (INR)", "cost_per_order_inr")
         row("Cost per order, net of priority fee (INR)", "cost_per_order_net_of_priority_fee_inr")
         row("Orders per scheduled rider-hour", "orders_per_rider_hour", std=False)
+        row("Orders per busy rider-hour (riding + handover)", "orders_per_busy_rider_hour")
         row("Rider utilisation (%)", "rider_utilization_pct")
         row("Avg orders per trip", "avg_orders_per_trip")
         row("Avg stops per trip", "avg_stops_per_trip")

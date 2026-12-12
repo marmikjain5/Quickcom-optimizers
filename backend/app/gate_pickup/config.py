@@ -131,9 +131,16 @@ class GatePickupConfig:
         return replace(self, **kwargs)
 
 
+CODE_MODE_ENV_VAR = "GATE_CODE_MODE"
+
+
 def load_config(**overrides) -> GatePickupConfig:
-    """Default config with the feature flag taken from the environment."""
-    cfg = GatePickupConfig(enabled=flag_enabled_from_env())
+    """Default config with the feature flag (and optional code mode) taken from the environment."""
+    mode = os.environ.get(CODE_MODE_ENV_VAR, "simulation").strip().lower()
+    cfg = GatePickupConfig(
+        enabled=flag_enabled_from_env(),
+        code_mode="production" if mode == "production" else "simulation",
+    )
     return cfg.with_overrides(**overrides) if overrides else cfg
 
 
