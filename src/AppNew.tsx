@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Activity, Check, CircleHelp, Grid2x2, MapPin, ScanLine, Truck } from 'lucide-react';
+import { Activity, Camera, Check, CircleHelp, Grid2x2, MapPin, ScanLine, Truck } from 'lucide-react';
 import { MapContainer, Marker, TileLayer, Tooltip } from 'react-leaflet';
 import L from 'leaflet';
 import { addressImpact } from './grounding';
@@ -7,7 +7,7 @@ import { addressImpact } from './grounding';
 type CityKey = 'tier1' | 'tier2';
 type Fields = { society: string; block: string; floor: string; flat: string; landmark: string; confidence: number };
 const cities = { tier1: { name: 'Bengaluru', center: [12.9716, 77.5946] as [number, number], stores: ['Koramangala', 'Indiranagar', 'HSR Layout'], points: [[12.9352,77.6245],[12.9784,77.6408],[12.9116,77.6474]] as [number,number][], speed: 24, fill: 96 }, tier2: { name: 'Jaipur', center: [26.9124, 75.7873] as [number, number], stores: ['Malviya Nagar', 'Vaishali Nagar', 'Mansarovar'], points: [[26.8505,75.8047],[26.9117,75.7387],[26.8543,75.7647]] as [number,number][], speed: 20, fill: 94 } };
-const nav = [{ label: 'Overview', icon: Activity }, { label: 'Simulator', icon: Grid2x2 }, { label: 'Dark stores', icon: MapPin }, { label: 'Rider fleet', icon: Truck }, { label: 'Address intelligence', icon: ScanLine }, { label: 'Assumptions', icon: CircleHelp }];
+const nav = [{ label: 'Overview', icon: Activity }, { label: 'Simulator', icon: Grid2x2 }, { label: 'Dark stores', icon: MapPin }, { label: 'Rider fleet', icon: Truck }, { label: 'Address intelligence', icon: ScanLine }, { label: 'Photo verification', icon: Camera }, { label: 'Assumptions', icon: CircleHelp }];
 const money = (n: number) => Math.round(n).toLocaleString('en-IN');
 function parseAddress(raw: string): Fields { const t = raw.replace(/\s+/g, ' ').trim(); const get = (re: RegExp, fallback = 'Not detected') => t.match(re)?.[1]?.trim().replace(/[,.]$/, '') || fallback; const values = { society: get(/(?:society|apartment|residency|residences?)\s*[:\-]?\s*([^,|]+)/i, get(/^([^,|]+?)(?:,|\s+(?:block|tower|floor|flat)\b)/i)), block: get(/(?:block|tower|wing)\s*[:\-]?\s*([A-Za-z0-9-]+)/i), floor: get(/(?:floor|flr)\s*[:\-]?\s*([A-Za-z0-9-]+(?:st|nd|rd|th)?)/i), flat: get(/(?:flat|apt|unit)\s*(?:no\.?|number)?\s*[:\-]?\s*([A-Za-z0-9-]+)/i), landmark: get(/(?:near|landmark|opposite|behind)\s*[:\-]?\s*([^,|]+)/i) }; return { ...values, confidence: Math.round(Object.values(values).filter(v => v !== 'Not detected').length / 5 * 100) }; }
 function Card({ children, className = '' }: { children: React.ReactNode; className?: string }) { return <section className={`rounded-lg border border-[#2a303b] bg-[#151922] ${className}`}>{children}</section>; }
