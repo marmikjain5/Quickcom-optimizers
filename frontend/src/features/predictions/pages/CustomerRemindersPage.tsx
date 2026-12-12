@@ -209,7 +209,7 @@ export const CustomerRemindersPage: React.FC = () => {
             type="button"
             onClick={handleGenerateForCustomer}
             disabled={refreshing || selectedCustomerId === null}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 disabled:opacity-60"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#F8CB46] text-[#1A1A1A] text-sm font-bold hover:bg-[#EAB308] disabled:opacity-60 shadow-xs"
           >
             <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin" : ""}`} />
             Refresh
@@ -235,7 +235,7 @@ export const CustomerRemindersPage: React.FC = () => {
           <section className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <BellRing className="w-5 h-5 text-indigo-600" />
+                <BellRing className="w-5 h-5 text-[#6D28D9]" />
                 <h2 className="text-lg font-bold text-slate-900">
                   Upcoming Reminders {data ? `for ${data.customer_name}` : ""}
                 </h2>
@@ -256,7 +256,7 @@ export const CustomerRemindersPage: React.FC = () => {
                 {(data?.reminders || []).map((rem) => (
                   <article
                     key={rem.reminder_id}
-                    className="rounded-xl border border-slate-200 p-4 flex flex-col sm:flex-row gap-4 hover:border-indigo-200 transition-colors"
+                    className="rounded-xl border border-slate-200 p-4 flex flex-col sm:flex-row gap-4 hover:border-[#DDD6FE] transition-colors"
                   >
                     <img
                       src={rem.image_url || `/products/${rem.category}.svg`}
@@ -270,7 +270,7 @@ export const CustomerRemindersPage: React.FC = () => {
                           <p className="text-xs text-slate-500">
                             {rem.unit} · ₹{rem.price_inr.toFixed(0)} · Last bought:{" "}
                             {rem.last_purchase_date || "—"} · Predicted:{" "}
-                            <span className="font-semibold text-indigo-700">
+                            <span className="font-semibold text-[#6D28D9]">
                               {rem.predicted_next_purchase}
                             </span>
                           </p>
@@ -328,7 +328,7 @@ export const CustomerRemindersPage: React.FC = () => {
                             type="button"
                             disabled={rem.availability_status === "out_of_stock"}
                             onClick={() => setConfirmTarget(rem)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 disabled:opacity-50"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F8CB46] text-[#1A1A1A] text-xs font-bold hover:bg-[#EAB308] disabled:opacity-50"
                           >
                             <ShoppingCart className="w-3.5 h-3.5" />
                             Add to Cart
@@ -443,10 +443,10 @@ export const CustomerRemindersPage: React.FC = () => {
         <aside className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <ShoppingCart className="w-5 h-5 text-indigo-600" />
+              <ShoppingCart className="w-5 h-5 text-[#6D28D9]" />
               <h2 className="text-lg font-bold text-slate-900">Active Cart</h2>
             </div>
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">
+            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#F3E8FF] text-[#6D28D9]">
               {cart?.total_items ?? 0} items
             </span>
           </div>
@@ -502,7 +502,7 @@ export const CustomerRemindersPage: React.FC = () => {
               (₹{(confirmTarget.suggested_quantity * confirmTarget.price_inr).toFixed(0)}) to your
               cart?
             </p>
-            <div className="text-xs text-indigo-800 bg-indigo-50 border border-indigo-200 rounded-lg p-3">
+            <div className="text-xs text-[#4C1D95] bg-[#F3E8FF] border border-[#DDD6FE] rounded-lg p-3">
               Customer confirmation required: this adds the item to your cart only. No order is
               placed and no payment is charged.
             </div>
@@ -517,7 +517,7 @@ export const CustomerRemindersPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleConfirmAddToCart}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#F8CB46] text-[#1A1A1A] text-sm font-bold hover:bg-[#EAB308]"
               >
                 <Check className="w-4 h-4" />
                 Confirm Add to Cart

@@ -1,5 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Camera, Check, ClipboardCheck, ImagePlus, PackageCheck, ScanBarcode, ShieldCheck, Upload, X } from 'lucide-react';
+import {
+  Camera,
+  Check,
+  ClipboardCheck,
+  ImagePlus,
+  ScanBarcode,
+  ShieldCheck,
+  Upload,
+} from 'lucide-react';
 
 type Product = { name: string; barcode: string; sku: string; category: string };
 const products: Product[] = [
@@ -17,8 +25,256 @@ export default function PhotoWorkflow() {
   const [decision, setDecision] = useState<'pending' | 'verified' | 'review'>('pending');
   const [events, setEvents] = useState(['Order packed · barcode scanned', 'Awaiting pre-dispatch photo']);
 
-  useEffect(() => () => { if (photo?.startsWith('blob:')) URL.revokeObjectURL(photo); }, [photo]);
-  const attachPhoto = (file?: File) => { if (!file) return; if (photo?.startsWith('blob:')) URL.revokeObjectURL(photo); setPhoto(URL.createObjectURL(file)); setFileName(file.name); setDecision('pending'); setEvents(['Order packed · barcode scanned', `Photo linked · ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`, 'Ready for dispatch']); };
-  const verifyComplaint = () => { setDecision(complaint && photo ? 'verified' : 'review'); setEvents(previous => [...previous, complaint && photo ? 'Complaint checked against dispatch photo · refund eligible' : 'Manual review requested · photo evidence incomplete']); };
-  return <div className="space-y-3"><div className="rounded-lg border border-[#3f3026] bg-[#211e1a] p-5"><div className="flex gap-3"><div className="grid h-10 w-10 place-items-center rounded-lg bg-[#ff8b3d] text-[#1e1510]"><Camera size={20}/></div><div><div className="text-[10px] tracking-[1.5px] text-[#ffab73] mono">PROPOSAL 03 / PRODUCT EVIDENCE</div><h2 className="mt-1 text-xl font-bold">Photograph every item before dispatch</h2><p className="mt-1 text-xs text-[#a9a39c]">Link the original pack-out photo to a barcode so damage complaints can be resolved from evidence.</p></div></div></div><div className="grid gap-3 xl:grid-cols-[.8fr_1.2fr]"><section className="rounded-lg border border-[#2a303b] bg-[#151922] p-5"><div className="text-[10px] tracking-[1.5px] text-[#747b88] mono">ORDER ITEM</div><h3 className="mt-1 text-sm font-bold">Select a packed product</h3><select value={selected.barcode} onChange={e => { const next = products.find(product => product.barcode === e.target.value) ?? products[0]; setSelected(next); setPhoto(null); setFileName('No photo attached'); setDecision('pending'); setEvents(['Order packed · barcode scanned', 'Awaiting pre-dispatch photo']); }} className="mt-4 w-full rounded border border-[#303743] bg-[#101319] p-3 text-xs text-white outline-none"><option className="bg-[#171b23]" value={products[0].barcode}>Chips · 52 g</option><option className="bg-[#171b23]" value={products[1].barcode}>Full cream milk · 1 L</option><option className="bg-[#171b23]" value={products[2].barcode}>Atta · 5 kg</option></select><div className="mt-4 rounded border border-[#2a303b] bg-[#1a1f27] p-3"><div className="text-[9px] tracking-[1px] text-[#747b88] mono">BARCODE LINK</div><div className="mt-1 flex items-center gap-2 text-sm font-bold"><ScanBarcode size={17} className="text-[#ff8b3d]"/>{selected.barcode}</div><div className="mt-1 text-[10px] text-[#7e8792]">SKU {selected.sku} · {selected.category}</div></div><label className="mt-4 flex h-32 cursor-pointer flex-col items-center justify-center rounded border border-dashed border-[#56616f] bg-[#101319] text-center hover:border-[#ff8b3d]"><input type="file" accept="image/*" capture="environment" className="hidden" onChange={e => attachPhoto(e.target.files?.[0])}/>{photo ? <img src={photo} alt="Pre-dispatch product evidence" className="h-full w-full rounded object-cover"/> : <><ImagePlus size={24} className="mb-2 text-[#ff8b3d]"/><span className="text-xs font-semibold">Upload or take pack-out photo</span><span className="mt-1 text-[10px] text-[#7e8792]">JPG, PNG · stored locally for this simulation</span></>}</label><div className="mt-2 flex items-center gap-2 text-[10px] text-[#7e8792]"><Upload size={13}/>{fileName}</div></section><section className="rounded-lg border border-[#2a303b] bg-[#151922] p-5"><div className="flex items-start justify-between"><div><div className="text-[10px] tracking-[1.5px] text-[#747b88] mono">COMPLAINT RESOLUTION</div><h3 className="mt-1 text-sm font-bold">Compare complaint against evidence</h3></div><span className={`rounded px-2 py-1 text-[10px] font-bold ${decision === 'verified' ? 'bg-[#213a32] text-[#75d3a6]' : decision === 'review' ? 'bg-[#403222] text-[#f3be6c]' : 'bg-[#252b35] text-[#9ba2ac]'}`}>{decision === 'verified' ? 'REFUND ELIGIBLE' : decision === 'review' ? 'MANUAL REVIEW' : 'AWAITING CHECK'}</span></div><label className="mt-5 flex items-center gap-3 rounded border border-[#303743] bg-[#1a1f27] p-3 text-xs"><input type="checkbox" checked={complaint} onChange={e => { setComplaint(e.target.checked); setDecision('pending'); }} className="accent-[#ff8b3d]"/>Customer reported product damage</label>{complaint && <div className="mt-3"><label className="text-[10px] text-[#878e99]">DAMAGE TYPE<select value={damageType} onChange={e => setDamageType(e.target.value)} className="mt-1 block w-full rounded border border-[#303743] bg-[#101319] p-2 text-xs text-white"><option>Crushed packaging</option><option>Leaking or torn pack</option><option>Missing item</option><option>Wrong item</option></select></label></div>}<div className="mt-4 rounded-lg border border-[#2e4139] bg-[#14221f] p-4"><div className="flex items-center gap-2 text-[10px] font-bold text-[#8de0bc]"><ShieldCheck size={14}/> EVIDENCE CHECK</div><div className="mt-3 space-y-2 text-[11px] text-[#b0c4b9]"><div className="flex justify-between"><span>Barcode match</span><b className="text-[#75d3a6]">Confirmed</b></div><div className="flex justify-between"><span>Pre-dispatch photo</span><b className={photo ? 'text-[#75d3a6]' : 'text-[#f3be6c]'}>{photo ? 'Attached' : 'Missing'}</b></div><div className="flex justify-between"><span>Complaint</span><b>{complaint ? damageType : 'None logged'}</b></div></div></div><button onClick={verifyComplaint} className="mt-4 rounded bg-[#ff8b3d] px-4 py-2.5 text-[11px] font-extrabold text-[#1e1510]">Run evidence check</button><div className="mt-5 border-t border-[#2a303b] pt-4"><div className="mb-3 text-[10px] tracking-[1.5px] text-[#747b88] mono">AUDIT TRAIL</div>{events.map((event, index) => <div key={`${event}-${index}`} className="mb-2 flex items-center gap-2 text-[10px] text-[#9ba2ac]"><Check size={13} className={index === events.length - 1 ? 'text-[#ff8b3d]' : 'text-[#67d6a4]'}/>{event}</div>)}</div></section></div><section className="rounded-lg border border-[#2a303b] bg-[#151922] p-5"><div className="flex items-center gap-2 text-[10px] tracking-[1.5px] text-[#747b88] mono"><ClipboardCheck size={14}/> WORKFLOW GUARANTEES</div><div className="mt-3 grid gap-3 sm:grid-cols-3"><div><b className="text-xs">Chain of custody</b><p className="mt-1 text-[10px] leading-relaxed text-[#7e8792]">Barcode, SKU, photo, picker and timestamp travel together in the dispatch record.</p></div><div><b className="text-xs">Evidence-first refunds</b><p className="mt-1 text-[10px] leading-relaxed text-[#7e8792]">A complaint with matching dispatch evidence can be auto-approved; missing evidence goes to review.</p></div><div><b className="text-xs">Privacy-aware</b><p className="mt-1 text-[10px] leading-relaxed text-[#7e8792]">This prototype stores the selected image only in browser memory and does not upload it.</p></div></div></section></div>;
+  useEffect(() => () => {
+    if (photo?.startsWith('blob:')) URL.revokeObjectURL(photo);
+  }, [photo]);
+
+  const attachPhoto = (file?: File) => {
+    if (!file) return;
+    if (photo?.startsWith('blob:')) URL.revokeObjectURL(photo);
+    setPhoto(URL.createObjectURL(file));
+    setFileName(file.name);
+    setDecision('pending');
+    setEvents([
+      'Order packed · barcode scanned',
+      `Photo linked · ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`,
+      'Ready for dispatch',
+    ]);
+  };
+
+  const verifyComplaint = () => {
+    setDecision(complaint && photo ? 'verified' : 'review');
+    setEvents((previous) => [
+      ...previous,
+      complaint && photo
+        ? 'Complaint checked against dispatch photo · refund eligible'
+        : 'Manual review requested · photo evidence incomplete',
+    ]);
+  };
+
+  return (
+    <div className="space-y-6 text-[#1A1A1A]">
+      <header className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center gap-4">
+        <div className="w-11 h-11 rounded-xl bg-[#F8CB46] text-[#1A1A1A] flex items-center justify-center shrink-0 shadow-xs">
+          <Camera size={22} />
+        </div>
+        <div>
+          <p className="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">
+            Feature 03 · Product Evidence &amp; Photo Verification
+          </p>
+          <h1 className="text-2xl font-extrabold text-[#1A1A1A] tracking-tight mt-0.5">
+            Photograph every item before dispatch
+          </h1>
+          <p className="text-sm text-slate-600 mt-0.5">
+            Link the original pack-out photo to a barcode so damage complaints can be resolved from evidence.
+          </p>
+        </div>
+      </header>
+
+      <div className="grid gap-5 xl:grid-cols-[0.85fr_1.15fr]">
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
+          <div>
+            <div className="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">
+              Order Item
+            </div>
+            <h2 className="mt-0.5 text-base font-bold text-[#1A1A1A]">Select a packed product</h2>
+          </div>
+
+          <select
+            value={selected.barcode}
+            onChange={(e) => {
+              const next = products.find((product) => product.barcode === e.target.value) ?? products[0];
+              setSelected(next);
+              setPhoto(null);
+              setFileName('No photo attached');
+              setDecision('pending');
+              setEvents(['Order packed · barcode scanned', 'Awaiting pre-dispatch photo']);
+            }}
+            className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-[#1A1A1A] outline-none focus:border-[#6D28D9] focus:bg-white"
+          >
+            <option value={products[0].barcode}>Chips · 52 g</option>
+            <option value={products[1].barcode}>Full cream milk · 1 L</option>
+            <option value={products[2].barcode}>Atta · 5 kg</option>
+          </select>
+
+          <div className="rounded-xl border border-[#DDD6FE] bg-[#F3E8FF]/60 p-3.5">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#6D28D9]">
+              Barcode Link
+            </div>
+            <div className="mt-1 flex items-center gap-2 text-base font-bold text-[#1A1A1A]">
+              <ScanBarcode size={18} className="text-[#6D28D9]" />
+              {selected.barcode}
+            </div>
+            <div className="mt-1 text-xs text-slate-600">
+              SKU {selected.sku} · {selected.category}
+            </div>
+          </div>
+
+          <label className="flex h-36 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 text-center hover:border-[#F8CB46] hover:bg-[#FEF9C3]/30 transition-colors overflow-hidden">
+            <input
+              type="file"
+              accept="image/*"
+              capture="environment"
+              className="hidden"
+              onChange={(e) => attachPhoto(e.target.files?.[0])}
+            />
+            {photo ? (
+              <img
+                src={photo}
+                alt="Pre-dispatch product evidence"
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <>
+                <ImagePlus size={26} className="mb-2 text-[#6D28D9]" />
+                <span className="text-sm font-semibold text-[#1A1A1A]">
+                  Upload or take pack-out photo
+                </span>
+                <span className="mt-1 text-xs text-slate-500">
+                  JPG, PNG · stored locally for this simulation
+                </span>
+              </>
+            )}
+          </label>
+
+          <div className="flex items-center gap-2 text-xs text-slate-500">
+            <Upload size={14} className="text-[#6D28D9]" />
+            <span>{fileName}</span>
+          </div>
+        </section>
+
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <div className="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">
+                Complaint Resolution
+              </div>
+              <h2 className="mt-0.5 text-base font-bold text-[#1A1A1A]">
+                Compare complaint against evidence
+              </h2>
+            </div>
+            <span
+              className={`rounded-full px-3 py-1 text-xs font-bold border ${
+                decision === 'verified'
+                  ? 'bg-[#F3E8FF] text-[#6D28D9] border-[#DDD6FE]'
+                  : decision === 'review'
+                  ? 'bg-[#FEF9C3] text-[#854D0E] border-[#FDE047]'
+                  : 'bg-slate-100 text-slate-600 border-slate-200'
+              }`}
+            >
+              {decision === 'verified'
+                ? 'REFUND ELIGIBLE'
+                : decision === 'review'
+                ? 'MANUAL REVIEW'
+                : 'AWAITING CHECK'}
+            </span>
+          </div>
+
+          <label className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm font-medium text-[#1A1A1A] cursor-pointer">
+            <input
+              type="checkbox"
+              checked={complaint}
+              onChange={(e) => {
+                setComplaint(e.target.checked);
+                setDecision('pending');
+              }}
+              className="h-4 w-4 accent-[#6D28D9]"
+            />
+            Customer reported product damage
+          </label>
+
+          {complaint && (
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+                Damage Type
+                <select
+                  value={damageType}
+                  onChange={(e) => setDamageType(e.target.value)}
+                  className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-[#1A1A1A] outline-none focus:border-[#6D28D9] focus:bg-white"
+                >
+                  <option>Crushed packaging</option>
+                  <option>Leaking or torn pack</option>
+                  <option>Missing item</option>
+                  <option>Wrong item</option>
+                </select>
+              </label>
+            </div>
+          )}
+
+          <div className="rounded-xl border border-[#DDD6FE] bg-[#F3E8FF]/45 p-4">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#6D28D9]">
+              <ShieldCheck size={15} />
+              Evidence Check
+            </div>
+            <div className="mt-3 space-y-2 text-sm text-slate-700">
+              <div className="flex justify-between">
+                <span>Barcode match</span>
+                <b className="text-[#6D28D9]">Confirmed</b>
+              </div>
+              <div className="flex justify-between">
+                <span>Pre-dispatch photo</span>
+                <b className={photo ? 'text-[#6D28D9]' : 'text-amber-700'}>
+                  {photo ? 'Attached' : 'Missing'}
+                </b>
+              </div>
+              <div className="flex justify-between">
+                <span>Complaint</span>
+                <b className="text-[#1A1A1A]">{complaint ? damageType : 'None logged'}</b>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={verifyComplaint}
+            className="inline-flex items-center gap-2 rounded-xl bg-[#F8CB46] hover:bg-[#EAB308] px-4 py-2.5 text-sm font-bold text-[#1A1A1A] shadow-xs transition-colors cursor-pointer"
+          >
+            Run evidence check
+          </button>
+
+          <div className="border-t border-slate-200 pt-4">
+            <div className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">
+              Audit Trail
+            </div>
+            {events.map((event, index) => (
+              <div key={`${event}-${index}`} className="mb-2 flex items-center gap-2 text-xs text-slate-700">
+                <Check
+                  size={14}
+                  className={index === events.length - 1 ? 'text-[#6D28D9]' : 'text-slate-500'}
+                />
+                <span>{event}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#6D28D9]">
+          <ClipboardCheck size={15} />
+          Workflow Guarantees
+        </div>
+        <div className="mt-3 grid gap-4 sm:grid-cols-3">
+          <div className="rounded-xl bg-slate-50 border border-slate-100 p-3.5">
+            <b className="text-sm text-[#1A1A1A]">Chain of custody</b>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+              Barcode, SKU, photo, picker and timestamp travel together in the dispatch record.
+            </p>
+          </div>
+          <div className="rounded-xl bg-slate-50 border border-slate-100 p-3.5">
+            <b className="text-sm text-[#1A1A1A]">Evidence-first refunds</b>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+              A complaint with matching dispatch evidence can be auto-approved; missing evidence goes to review.
+            </p>
+          </div>
+          <div className="rounded-xl bg-slate-50 border border-slate-100 p-3.5">
+            <b className="text-sm text-[#1A1A1A]">Privacy-aware</b>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+              This prototype stores the selected image only in browser memory and does not upload it.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 }

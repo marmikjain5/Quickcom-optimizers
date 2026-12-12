@@ -276,7 +276,10 @@ export const PredictionsDashboardPage: React.FC = () => {
       {/* Header & Generate Actions */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">
+            Feature 02 · Needs &amp; Demand Intelligence
+          </p>
+          <h1 className="text-2xl font-extrabold text-[#1A1A1A] tracking-tight mt-0.5">
             Customer Needs &amp; Dark Store Demand Dashboard
           </h1>
           <p className="text-sm text-slate-600">
@@ -290,7 +293,7 @@ export const PredictionsDashboardPage: React.FC = () => {
             type="button"
             onClick={handleGeneratePredictions}
             disabled={generatingPreds}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 disabled:opacity-60 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#F8CB46] text-[#1A1A1A] text-sm font-bold hover:bg-[#EAB308] disabled:opacity-60 transition-colors shadow-xs"
           >
             <Sparkles className={`w-4 h-4 ${generatingPreds ? "animate-spin" : ""}`} />
             {generatingPreds ? "Generating..." : "Generate Predictions"}
@@ -299,7 +302,7 @@ export const PredictionsDashboardPage: React.FC = () => {
             type="button"
             onClick={handleGenerateForecasts}
             disabled={generatingForecasts}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 disabled:opacity-60 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#6D28D9] text-white text-sm font-semibold hover:bg-[#5B21B6] disabled:opacity-60 transition-colors shadow-xs"
           >
             <RefreshCw className={`w-4 h-4 ${generatingForecasts ? "animate-spin" : ""}`} />
             {generatingForecasts ? "Forecasting..." : "Generate Forecasts"}
@@ -308,7 +311,7 @@ export const PredictionsDashboardPage: React.FC = () => {
       </div>
 
       {actionMsg && (
-        <div className="px-4 py-3 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 text-sm font-medium">
+        <div className="px-4 py-3 rounded-xl bg-[#F3E8FF] border border-[#DDD6FE] text-[#4C1D95] text-sm font-medium">
           {actionMsg}
         </div>
       )}
@@ -408,7 +411,7 @@ export const PredictionsDashboardPage: React.FC = () => {
                   onClick={() => setPeriod(p)}
                   className={`flex-1 py-1.5 text-xs font-semibold rounded-md transition-colors ${
                     period === p
-                      ? "bg-white text-indigo-700 shadow-xs"
+                      ? "bg-[#F8CB46] text-[#1A1A1A] shadow-xs"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
@@ -445,7 +448,7 @@ export const PredictionsDashboardPage: React.FC = () => {
           </div>
           <div className="bg-white rounded-xl border border-slate-200 p-4">
             <div className="text-xs font-medium text-slate-500">Upcoming ({period})</div>
-            <div className="text-2xl font-bold text-indigo-700 mt-1">
+            <div className="text-2xl font-bold text-[#6D28D9] mt-1">
               {overview.kpis.upcoming_in_horizon}
             </div>
             <div className="text-xs text-slate-500 mt-0.5">
@@ -467,7 +470,7 @@ export const PredictionsDashboardPage: React.FC = () => {
             <div className="text-xs font-medium text-slate-500">
               Recommended Replenishment
             </div>
-            <div className="text-2xl font-bold text-emerald-700 mt-1">
+            <div className="text-2xl font-bold text-[#6D28D9] mt-1">
               {overview.kpis.total_recommended_units} units
             </div>
             <div className="text-xs text-slate-500 mt-0.5">Advisory only (no auto-PO)</div>
@@ -520,7 +523,7 @@ export const PredictionsDashboardPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleInspectProduct(item.product_id)}
-                        className="text-left hover:text-indigo-600 underline decoration-dotted"
+                        className="text-left hover:text-[#6D28D9] underline decoration-dotted"
                       >
                         {item.product_name}
                       </button>
@@ -534,7 +537,7 @@ export const PredictionsDashboardPage: React.FC = () => {
                       {item.average_interval_days}d (±{item.interval_std_days}d)
                     </td>
                     <td className="py-2.5 pr-4 text-slate-600">{item.last_purchase_date || "—"}</td>
-                    <td className="py-2.5 pr-4 font-medium text-indigo-700">
+                    <td className="py-2.5 pr-4 font-medium text-[#6D28D9]">
                       {item.predicted_next_purchase}
                     </td>
                     <td className="py-2.5 pr-4">{item.predicted_quantity}</td>
@@ -555,13 +558,13 @@ export const PredictionsDashboardPage: React.FC = () => {
 
       {/* Product Pattern Drilldown Card (when clicked) */}
       {selectedProductPattern && (
-        <section className="bg-indigo-50/70 rounded-2xl border border-indigo-200 p-5 space-y-3">
+        <section className="bg-[#F3E8FF]/70 rounded-2xl border border-[#DDD6FE] p-5 space-y-3">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="font-bold text-indigo-950">
+              <h3 className="font-bold text-[#4C1D95]">
                 SKU Pattern Drilldown: {selectedProductPattern.name} ({selectedProductPattern.sku})
               </h3>
-              <p className="text-xs text-indigo-800">
+              <p className="text-xs text-[#5B21B6]">
                 Buyers: {selectedProductPattern.buyer_count} ({selectedProductPattern.active_buyer_count} active,{" "}
                 {selectedProductPattern.lapsed_buyer_count} lapsed) · Mean Interval:{" "}
                 {selectedProductPattern.mean_interval_days}d · Seasonal Index: x
@@ -571,7 +574,7 @@ export const PredictionsDashboardPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setSelectedProductPattern(null)}
-              className="text-xs font-semibold text-indigo-700 hover:underline"
+              className="text-xs font-semibold text-[#6D28D9] hover:underline"
             >
               Close
             </button>
@@ -580,10 +583,10 @@ export const PredictionsDashboardPage: React.FC = () => {
             {selectedProductPattern.interval_distribution.map((b) => (
               <div
                 key={b.bucket}
-                className="px-3 py-1.5 rounded-lg bg-white border border-indigo-200 text-xs"
+                className="px-3 py-1.5 rounded-lg bg-white border border-[#DDD6FE] text-xs"
               >
                 <span className="font-semibold text-slate-700">{b.bucket}:</span>{" "}
-                <span className="text-indigo-700 font-bold">{b.count}</span> buyers
+                <span className="text-[#6D28D9] font-bold">{b.count}</span> buyers
               </div>
             ))}
           </div>
@@ -627,7 +630,7 @@ export const PredictionsDashboardPage: React.FC = () => {
               <tbody className="divide-y divide-slate-100">
                 {upcoming.map((item) => (
                   <tr key={item.prediction_id} className="hover:bg-slate-50">
-                    <td className="py-2 pr-4 font-semibold text-indigo-700">
+                    <td className="py-2 pr-4 font-semibold text-[#6D28D9]">
                       {item.predicted_next_purchase}
                     </td>
                     <td className="py-2 pr-4">{item.customer_name}</td>
@@ -660,7 +663,7 @@ export const PredictionsDashboardPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <section className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
           <div className="flex items-center gap-2">
-            <TrendingUp className="w-5 h-5 text-indigo-600" />
+            <TrendingUp className="w-5 h-5 text-[#6D28D9]" />
             <div>
               <h2 className="text-lg font-bold text-slate-900">3. Product Purchase Frequency</h2>
               <p className="text-xs text-slate-500">
@@ -685,7 +688,7 @@ export const PredictionsDashboardPage: React.FC = () => {
                   <Bar
                     dataKey="avg_freq_per_30d"
                     name="Purchases / 30d"
-                    fill="#4F46E5"
+                    fill="#6D28D9"
                     radius={[6, 6, 0, 0]}
                   />
                   <Bar
@@ -759,7 +762,7 @@ export const PredictionsDashboardPage: React.FC = () => {
                 type="button"
                 onClick={() => setPeriod(h === 24 ? "24h" : "48h")}
                 className={`px-3 py-1 text-xs font-semibold rounded-md ${
-                  horizonHours === h ? "bg-white text-indigo-700 shadow-xs" : "text-slate-600"
+                  horizonHours === h ? "bg-[#F8CB46] text-[#1A1A1A] shadow-xs" : "text-slate-600"
                 }`}
               >
                 {h}h Window
@@ -784,13 +787,13 @@ export const PredictionsDashboardPage: React.FC = () => {
                 <Bar
                   dataKey="predictedDemand"
                   name="Predicted Demand"
-                  fill="#4F46E5"
+                  fill="#6D28D9"
                   radius={[6, 6, 0, 0]}
                 />
                 <Bar
                   dataKey="availableStock"
                   name="Available Stock"
-                  fill="#10B981"
+                  fill="#F8CB46"
                   radius={[6, 6, 0, 0]}
                 />
               </BarChart>
@@ -872,7 +875,7 @@ export const PredictionsDashboardPage: React.FC = () => {
       {/* Section 7: Recommended Replenishment */}
       <section className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
         <div className="flex items-center gap-2">
-          <PackageCheck className="w-5 h-5 text-emerald-600" />
+          <PackageCheck className="w-5 h-5 text-[#6D28D9]" />
           <div>
             <h2 className="text-lg font-bold text-slate-900">
               7. Recommended Replenishment ({horizonHours}h)
@@ -911,7 +914,7 @@ export const PredictionsDashboardPage: React.FC = () => {
                       <div className="font-medium text-slate-900">{row.product_name}</div>
                       <div className="text-xs text-slate-400">{row.sku}</div>
                     </td>
-                    <td className="py-2 pr-4 font-bold text-indigo-700">
+                    <td className="py-2 pr-4 font-bold text-[#6D28D9]">
                       +{row.recommended_replenishment} units
                     </td>
                     <td className="py-2 pr-4 text-slate-600">{row.pack_size}</td>
@@ -936,7 +939,7 @@ export const PredictionsDashboardPage: React.FC = () => {
       <section className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div className="flex items-start gap-2.5">
-            <Gauge className="w-5 h-5 text-indigo-600 mt-0.5 shrink-0" />
+            <Gauge className="w-5 h-5 text-[#6D28D9] mt-0.5 shrink-0" />
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-lg font-bold text-slate-900">
@@ -1004,7 +1007,7 @@ export const PredictionsDashboardPage: React.FC = () => {
               type="button"
               onClick={handleRunSimulation}
               disabled={loadingSim}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#F8CB46] text-[#1A1A1A] text-sm font-bold hover:bg-[#EAB308] disabled:opacity-60"
             >
               <Play className="w-4 h-4" />
               {loadingSim ? "Simulating..." : "Run Simulation"}
@@ -1050,13 +1053,13 @@ export const PredictionsDashboardPage: React.FC = () => {
                     <Bar
                       dataKey="proactiveSla"
                       name="Store Proactive SLA (%)"
-                      fill="#3B82F6"
+                      fill="#F8CB46"
                       radius={[6, 6, 0, 0]}
                     />
                     <Bar
                       dataKey="predictiveSla"
                       name="Predictive SLA (%)"
-                      fill="#10B981"
+                      fill="#6D28D9"
                       radius={[6, 6, 0, 0]}
                     />
                   </BarChart>
@@ -1091,11 +1094,11 @@ export const PredictionsDashboardPage: React.FC = () => {
                           {sc.baseline_stats?.avg_delivery_time_min.mean.toFixed(2)}m ·{" "}
                           {((sc.baseline_stats?.on_time_sla_rate.mean ?? 0) * 100).toFixed(1)}%
                         </td>
-                        <td className="py-2.5 pr-3 text-xs text-blue-700 font-medium">
+                        <td className="py-2.5 pr-3 text-xs text-amber-700 font-medium">
                           {sc.store_level_proactive_stats?.avg_delivery_time_min.mean.toFixed(2)}m ·{" "}
                           {((sc.store_level_proactive_stats?.on_time_sla_rate.mean ?? 0) * 100).toFixed(1)}%
                         </td>
-                        <td className="py-2.5 pr-3 text-xs font-semibold text-indigo-700">
+                        <td className="py-2.5 pr-3 text-xs font-semibold text-[#6D28D9]">
                           {sc.predictive_stats?.avg_delivery_time_min.mean.toFixed(2)}m ·{" "}
                           {((sc.predictive_stats?.on_time_sla_rate.mean ?? 0) * 100).toFixed(1)}%
                         </td>

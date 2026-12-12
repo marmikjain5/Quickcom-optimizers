@@ -63,9 +63,9 @@ export const AvailabilityBadge: React.FC<{
 
 export const PredictionStatusBadge: React.FC<{ status: string }> = ({ status }) => {
   const styles: Record<string, string> = {
-    active: "bg-indigo-50 text-indigo-700 border-indigo-200",
+    active: "bg-[#F3E8FF] text-[#6D28D9] border-[#DDD6FE]",
     lapsed: "bg-slate-100 text-slate-600 border-slate-300",
-    insufficient_data: "bg-orange-50 text-orange-700 border-orange-200",
+    insufficient_data: "bg-amber-50 text-amber-700 border-amber-200",
   };
   return (
     <span
@@ -89,7 +89,7 @@ export const SectionStateWrapper: React.FC<{
   if (loading) {
     return (
       <div className="py-10 flex items-center justify-center text-sm text-slate-500">
-        <div className="w-5 h-5 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin mr-2" />
+        <div className="w-5 h-5 border-2 border-[#6D28D9] border-t-transparent rounded-full animate-spin mr-2" />
         Loading data from API...
       </div>
     );
