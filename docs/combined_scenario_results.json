@@ -8117,5 +8117,1677 @@
         "overall_ps_kpi_pass": false
       }
     }
+  },
+  "feature06": {
+    "seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309
+    ],
+    "scenarios": [
+      "normal",
+      "surge_and_disruption"
+    ],
+    "modes": [
+      "baseline",
+      "proposed",
+      "proposed_f06"
+    ],
+    "summary": {
+      "normal": {
+        "modes": {
+          "baseline": {
+            "avg_delivery_time_min": {
+              "mean": 10.261,
+              "std": 0.551,
+              "min": 9.311,
+              "max": 11.02
+            },
+            "p90_delivery_time_min": {
+              "mean": 15.601,
+              "std": 1.258,
+              "min": 13.687,
+              "max": 17.264
+            },
+            "on_time_rate_pct": {
+              "mean": 60.872,
+              "std": 5.118,
+              "min": 54.2,
+              "max": 69.27
+            },
+            "cost_per_order_inr": {
+              "mean": 38.508,
+              "std": 0.735,
+              "min": 37.33,
+              "max": 39.48
+            },
+            "cost_per_order_net_of_priority_fee_inr": {
+              "mean": 38.508,
+              "std": 0.735,
+              "min": 37.33,
+              "max": 39.48
+            },
+            "priority_fee_revenue_inr": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "orders_per_rider_hour": {
+              "mean": 1.946,
+              "std": 0.018,
+              "min": 1.92,
+              "max": 1.978
+            },
+            "orders_per_busy_rider_hour": {
+              "mean": 5.586,
+              "std": 0.109,
+              "min": 5.399,
+              "max": 5.751
+            },
+            "rider_utilization_pct": {
+              "mean": 34.854,
+              "std": 0.815,
+              "min": 33.63,
+              "max": 36.24
+            },
+            "avg_orders_per_trip": {
+              "mean": 1.11,
+              "std": 0.014,
+              "min": 1.086,
+              "max": 1.129
+            },
+            "avg_stops_per_trip": {
+              "mean": 1.11,
+              "std": 0.014,
+              "min": 1.086,
+              "max": 1.129
+            },
+            "gate_stops": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "gate_parcels_per_stop": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "rider_minutes_saved_by_gate_handover": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "customer_gate_collect_wait_avg_min": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "priority_share_pct": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "priority_declined_cap": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "priority_dedicated_trips": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "failed_orders": {
+              "mean": 0.2,
+              "std": 0.6,
+              "min": 0.0,
+              "max": 2.0
+            },
+            "eta_mae_min": {
+              "mean": 0.724,
+              "std": 0.042,
+              "min": 0.665,
+              "max": 0.795
+            },
+            "decision_time_mean_ms": {
+              "mean": 0.451,
+              "std": 0.02,
+              "min": 0.411,
+              "max": 0.482
+            },
+            "decision_time_max_ms": {
+              "mean": 17.213,
+              "std": 2.687,
+              "min": 11.555,
+              "max": 20.367
+            },
+            "max_concurrent_active_orders": {
+              "mean": 47.3,
+              "std": 7.59,
+              "min": 32.0,
+              "max": 59.0
+            },
+            "safety_violations": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "duplicate_assignments": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "max_rider_speed_kmph": {
+              "mean": 25.0,
+              "std": 0.0,
+              "min": 25.0,
+              "max": 25.0
+            },
+            "max_ride_minutes_since_break": {
+              "mean": 230.12,
+              "std": 1.298,
+              "min": 228.1,
+              "max": 231.8
+            },
+            "gate_codes_ops_flagged": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "delivery_by_class": {
+              "normal": {
+                "count": {
+                  "mean": 2101.8,
+                  "std": 19.58,
+                  "min": 2074.0,
+                  "max": 2136.0
+                },
+                "avg_min": {
+                  "mean": 10.261,
+                  "std": 0.551,
+                  "min": 9.311,
+                  "max": 11.02
+                },
+                "p90_min": {
+                  "mean": 15.601,
+                  "std": 1.258,
+                  "min": 13.687,
+                  "max": 17.264
+                },
+                "on_time_pct": {
+                  "mean": 60.872,
+                  "std": 5.118,
+                  "min": 54.2,
+                  "max": 69.27
+                }
+              },
+              "priority": {
+                "count": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                },
+                "avg_min": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                },
+                "p90_min": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                },
+                "on_time_pct": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                }
+              },
+              "gate_pickup": {
+                "count": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                },
+                "avg_min": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                },
+                "p90_min": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                },
+                "on_time_pct": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                }
+              }
+            }
+          },
+          "proposed": {
+            "avg_delivery_time_min": {
+              "mean": 9.929,
+              "std": 0.551,
+              "min": 9.106,
+              "max": 11.028
+            },
+            "p90_delivery_time_min": {
+              "mean": 14.181,
+              "std": 0.736,
+              "min": 13.085,
+              "max": 15.18
+            },
+            "on_time_rate_pct": {
+              "mean": 62.744,
+              "std": 4.735,
+              "min": 56.41,
+              "max": 70.41
+            },
+            "cost_per_order_inr": {
+              "mean": 38.27,
+              "std": 0.65,
+              "min": 37.23,
+              "max": 39.15
+            },
+            "cost_per_order_net_of_priority_fee_inr": {
+              "mean": 38.27,
+              "std": 0.65,
+              "min": 37.23,
+              "max": 39.15
+            },
+            "priority_fee_revenue_inr": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "orders_per_rider_hour": {
+              "mean": 1.946,
+              "std": 0.018,
+              "min": 1.92,
+              "max": 1.978
+            },
+            "orders_per_busy_rider_hour": {
+              "mean": 5.574,
+              "std": 0.105,
+              "min": 5.37,
+              "max": 5.727
+            },
+            "rider_utilization_pct": {
+              "mean": 34.927,
+              "std": 0.783,
+              "min": 33.76,
+              "max": 36.19
+            },
+            "avg_orders_per_trip": {
+              "mean": 1.041,
+              "std": 0.008,
+              "min": 1.029,
+              "max": 1.054
+            },
+            "avg_stops_per_trip": {
+              "mean": 1.041,
+              "std": 0.008,
+              "min": 1.029,
+              "max": 1.054
+            },
+            "gate_stops": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "gate_parcels_per_stop": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "rider_minutes_saved_by_gate_handover": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "customer_gate_collect_wait_avg_min": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "priority_share_pct": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "priority_declined_cap": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "priority_dedicated_trips": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "failed_orders": {
+              "mean": 0.8,
+              "std": 2.4,
+              "min": 0.0,
+              "max": 8.0
+            },
+            "eta_mae_min": {
+              "mean": 0.709,
+              "std": 0.035,
+              "min": 0.652,
+              "max": 0.763
+            },
+            "decision_time_mean_ms": {
+              "mean": 0.551,
+              "std": 0.131,
+              "min": 0.447,
+              "max": 0.911
+            },
+            "decision_time_max_ms": {
+              "mean": 49.379,
+              "std": 67.99,
+              "min": 16.364,
+              "max": 250.438
+            },
+            "max_concurrent_active_orders": {
+              "mean": 46.2,
+              "std": 6.57,
+              "min": 32.0,
+              "max": 56.0
+            },
+            "safety_violations": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "duplicate_assignments": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "max_rider_speed_kmph": {
+              "mean": 25.0,
+              "std": 0.0,
+              "min": 25.0,
+              "max": 25.0
+            },
+            "max_ride_minutes_since_break": {
+              "mean": 229.54,
+              "std": 0.877,
+              "min": 228.3,
+              "max": 231.3
+            },
+            "gate_codes_ops_flagged": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "delivery_by_class": {
+              "normal": {
+                "count": {
+                  "mean": 2101.7,
+                  "std": 19.647,
+                  "min": 2074.0,
+                  "max": 2136.0
+                },
+                "avg_min": {
+                  "mean": 9.929,
+                  "std": 0.551,
+                  "min": 9.106,
+                  "max": 11.028
+                },
+                "p90_min": {
+                  "mean": 14.181,
+                  "std": 0.736,
+                  "min": 13.085,
+                  "max": 15.18
+                },
+                "on_time_pct": {
+                  "mean": 62.744,
+                  "std": 4.735,
+                  "min": 56.41,
+                  "max": 70.41
+                }
+              },
+              "priority": {
+                "count": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                },
+                "avg_min": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                },
+                "p90_min": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                },
+                "on_time_pct": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                }
+              },
+              "gate_pickup": {
+                "count": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                },
+                "avg_min": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                },
+                "p90_min": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                },
+                "on_time_pct": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                }
+              }
+            }
+          },
+          "proposed_f06": {
+            "avg_delivery_time_min": {
+              "mean": 8.84,
+              "std": 0.391,
+              "min": 8.216,
+              "max": 9.377
+            },
+            "p90_delivery_time_min": {
+              "mean": 12.871,
+              "std": 0.7,
+              "min": 11.795,
+              "max": 13.663
+            },
+            "on_time_rate_pct": {
+              "mean": 72.162,
+              "std": 3.729,
+              "min": 67.33,
+              "max": 78.99
+            },
+            "cost_per_order_inr": {
+              "mean": 37.036,
+              "std": 0.542,
+              "min": 36.01,
+              "max": 37.81
+            },
+            "cost_per_order_net_of_priority_fee_inr": {
+              "mean": 35.961,
+              "std": 0.493,
+              "min": 35.01,
+              "max": 36.69
+            },
+            "priority_fee_revenue_inr": {
+              "mean": 2262.5,
+              "std": 185.152,
+              "min": 1875.0,
+              "max": 2525.0
+            },
+            "orders_per_rider_hour": {
+              "mean": 1.946,
+              "std": 0.018,
+              "min": 1.921,
+              "max": 1.978
+            },
+            "orders_per_busy_rider_hour": {
+              "mean": 5.899,
+              "std": 0.087,
+              "min": 5.762,
+              "max": 6.053
+            },
+            "rider_utilization_pct": {
+              "mean": 33.006,
+              "std": 0.662,
+              "min": 31.96,
+              "max": 34.21
+            },
+            "avg_orders_per_trip": {
+              "mean": 1.03,
+              "std": 0.006,
+              "min": 1.023,
+              "max": 1.039
+            },
+            "avg_stops_per_trip": {
+              "mean": 1.029,
+              "std": 0.006,
+              "min": 1.022,
+              "max": 1.039
+            },
+            "gate_stops": {
+              "mean": 356.3,
+              "std": 43.13,
+              "min": 304.0,
+              "max": 447.0
+            },
+            "gate_parcels_per_stop": {
+              "mean": 1.005,
+              "std": 0.004,
+              "min": 1.0,
+              "max": 1.012
+            },
+            "rider_minutes_saved_by_gate_handover": {
+              "mean": 1332.31,
+              "std": 164.618,
+              "min": 1120.8,
+              "max": 1690.3
+            },
+            "customer_gate_collect_wait_avg_min": {
+              "mean": 13.437,
+              "std": 0.467,
+              "min": 12.91,
+              "max": 14.22
+            },
+            "priority_share_pct": {
+              "mean": 4.305,
+              "std": 0.347,
+              "min": 3.59,
+              "max": 4.82
+            },
+            "priority_declined_cap": {
+              "mean": 32.2,
+              "std": 4.707,
+              "min": 25.0,
+              "max": 40.0
+            },
+            "priority_dedicated_trips": {
+              "mean": 0.1,
+              "std": 0.3,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "failed_orders": {
+              "mean": 0.2,
+              "std": 0.6,
+              "min": 0.0,
+              "max": 2.0
+            },
+            "eta_mae_min": {
+              "mean": 0.629,
+              "std": 0.023,
+              "min": 0.59,
+              "max": 0.671
+            },
+            "decision_time_mean_ms": {
+              "mean": 0.506,
+              "std": 0.107,
+              "min": 0.414,
+              "max": 0.799
+            },
+            "decision_time_max_ms": {
+              "mean": 26.019,
+              "std": 22.828,
+              "min": 11.962,
+              "max": 92.539
+            },
+            "max_concurrent_active_orders": {
+              "mean": 40.4,
+              "std": 6.328,
+              "min": 29.0,
+              "max": 49.0
+            },
+            "safety_violations": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "duplicate_assignments": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "max_rider_speed_kmph": {
+              "mean": 25.0,
+              "std": 0.0,
+              "min": 25.0,
+              "max": 25.0
+            },
+            "max_ride_minutes_since_break": {
+              "mean": 228.42,
+              "std": 1.787,
+              "min": 225.5,
+              "max": 231.5
+            },
+            "gate_codes_ops_flagged": {
+              "mean": 6.8,
+              "std": 2.96,
+              "min": 3.0,
+              "max": 11.0
+            },
+            "delivery_by_class": {
+              "normal": {
+                "count": {
+                  "mean": 1653.5,
+                  "std": 49.772,
+                  "min": 1556.0,
+                  "max": 1713.0
+                },
+                "avg_min": {
+                  "mean": 9.242,
+                  "std": 0.433,
+                  "min": 8.528,
+                  "max": 9.807
+                },
+                "p90_min": {
+                  "mean": 13.241,
+                  "std": 0.693,
+                  "min": 12.134,
+                  "max": 14.025
+                },
+                "on_time_pct": {
+                  "mean": 68.015,
+                  "std": 4.211,
+                  "min": 63.13,
+                  "max": 75.88
+                }
+              },
+              "priority": {
+                "count": {
+                  "mean": 90.5,
+                  "std": 7.406,
+                  "min": 75.0,
+                  "max": 101.0
+                },
+                "avg_min": {
+                  "mean": 8.966,
+                  "std": 0.471,
+                  "min": 8.194,
+                  "max": 9.64
+                },
+                "p90_min": {
+                  "mean": 12.239,
+                  "std": 0.629,
+                  "min": 11.313,
+                  "max": 13.275
+                },
+                "on_time_pct": {
+                  "mean": 67.982,
+                  "std": 8.174,
+                  "min": 58.24,
+                  "max": 80.95
+                }
+              },
+              "gate_pickup": {
+                "count": {
+                  "mean": 358.2,
+                  "std": 43.584,
+                  "min": 304.0,
+                  "max": 449.0
+                },
+                "avg_min": {
+                  "mean": 6.967,
+                  "std": 0.299,
+                  "min": 6.427,
+                  "max": 7.362
+                },
+                "p90_min": {
+                  "mean": 9.405,
+                  "std": 0.452,
+                  "min": 8.796,
+                  "max": 10.25
+                },
+                "on_time_pct": {
+                  "mean": 92.203,
+                  "std": 1.916,
+                  "min": 88.64,
+                  "max": 94.74
+                }
+              }
+            }
+          }
+        },
+        "proposed_vs_baseline": {
+          "delivery_time_reduction_pct": 3.24,
+          "on_time_relative_gain_pct": 3.08,
+          "on_time_pp_gain": 1.87,
+          "cost_delta_pct": -0.62,
+          "delivery_or_ontime_pass": false,
+          "cost_not_higher_pass": true,
+          "eta_mae_under_2min_pass": true,
+          "zero_violations_pass": true,
+          "overall_ps_kpi_pass": false
+        },
+        "f06_vs_baseline": {
+          "delivery_time_reduction_pct": 13.85,
+          "on_time_relative_gain_pct": 18.55,
+          "on_time_pp_gain": 11.29,
+          "cost_delta_pct": -3.82,
+          "delivery_or_ontime_pass": false,
+          "cost_not_higher_pass": true,
+          "eta_mae_under_2min_pass": true,
+          "zero_violations_pass": true,
+          "overall_ps_kpi_pass": false
+        },
+        "f06_vs_proposed": {
+          "delivery_time_reduction_pct": 10.97,
+          "on_time_relative_gain_pct": 15.01,
+          "on_time_pp_gain": 9.42,
+          "cost_delta_pct": -3.22,
+          "delivery_or_ontime_pass": false,
+          "cost_not_higher_pass": true,
+          "eta_mae_under_2min_pass": true,
+          "zero_violations_pass": true,
+          "overall_ps_kpi_pass": false
+        },
+        "sla_breaches_avoided_by_f06": {
+          "priority_orders": {
+            "mean": 90.5,
+            "std": 7.406,
+            "min": 75.0,
+            "max": 101.0
+          },
+          "priority_breaches_avoided": {
+            "mean": 6.2,
+            "std": 1.939,
+            "min": 2.0,
+            "max": 9.0
+          },
+          "priority_new_breaches": {
+            "mean": 3.7,
+            "std": 1.616,
+            "min": 1.0,
+            "max": 7.0
+          },
+          "all_orders_breaches_avoided": {
+            "mean": 257.3,
+            "std": 24.723,
+            "min": 200.0,
+            "max": 283.0
+          },
+          "all_orders_new_breaches": {
+            "mean": 59.5,
+            "std": 8.358,
+            "min": 48.0,
+            "max": 73.0
+          }
+        }
+      },
+      "surge_and_disruption": {
+        "modes": {
+          "baseline": {
+            "avg_delivery_time_min": {
+              "mean": 81.264,
+              "std": 5.032,
+              "min": 70.622,
+              "max": 86.69
+            },
+            "p90_delivery_time_min": {
+              "mean": 290.717,
+              "std": 17.694,
+              "min": 250.744,
+              "max": 308.643
+            },
+            "on_time_rate_pct": {
+              "mean": 29.234,
+              "std": 2.358,
+              "min": 24.92,
+              "max": 32.4
+            },
+            "cost_per_order_inr": {
+              "mean": 41.907,
+              "std": 0.218,
+              "min": 41.5,
+              "max": 42.19
+            },
+            "cost_per_order_net_of_priority_fee_inr": {
+              "mean": 41.907,
+              "std": 0.218,
+              "min": 41.5,
+              "max": 42.19
+            },
+            "priority_fee_revenue_inr": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "orders_per_rider_hour": {
+              "mean": 2.946,
+              "std": 0.032,
+              "min": 2.906,
+              "max": 2.994
+            },
+            "orders_per_busy_rider_hour": {
+              "mean": 6.24,
+              "std": 0.064,
+              "min": 6.128,
+              "max": 6.357
+            },
+            "rider_utilization_pct": {
+              "mean": 47.229,
+              "std": 0.642,
+              "min": 46.06,
+              "max": 48.08
+            },
+            "avg_orders_per_trip": {
+              "mean": 1.351,
+              "std": 0.015,
+              "min": 1.333,
+              "max": 1.386
+            },
+            "avg_stops_per_trip": {
+              "mean": 1.351,
+              "std": 0.015,
+              "min": 1.333,
+              "max": 1.386
+            },
+            "gate_stops": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "gate_parcels_per_stop": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "rider_minutes_saved_by_gate_handover": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "customer_gate_collect_wait_avg_min": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "priority_share_pct": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "priority_declined_cap": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "priority_dedicated_trips": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "failed_orders": {
+              "mean": 437.9,
+              "std": 46.531,
+              "min": 343.0,
+              "max": 493.0
+            },
+            "eta_mae_min": {
+              "mean": 0.828,
+              "std": 0.046,
+              "min": 0.74,
+              "max": 0.895
+            },
+            "decision_time_mean_ms": {
+              "mean": 0.476,
+              "std": 0.056,
+              "min": 0.428,
+              "max": 0.611
+            },
+            "decision_time_max_ms": {
+              "mean": 15.574,
+              "std": 2.712,
+              "min": 11.899,
+              "max": 20.68
+            },
+            "max_concurrent_active_orders": {
+              "mean": 830.9,
+              "std": 39.093,
+              "min": 764.0,
+              "max": 899.0
+            },
+            "safety_violations": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "duplicate_assignments": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "max_rider_speed_kmph": {
+              "mean": 25.0,
+              "std": 0.0,
+              "min": 25.0,
+              "max": 25.0
+            },
+            "max_ride_minutes_since_break": {
+              "mean": 231.65,
+              "std": 0.92,
+              "min": 230.1,
+              "max": 233.7
+            },
+            "gate_codes_ops_flagged": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "delivery_by_class": {
+              "normal": {
+                "count": {
+                  "mean": 3182.4,
+                  "std": 34.8,
+                  "min": 3138.0,
+                  "max": 3234.0
+                },
+                "avg_min": {
+                  "mean": 81.264,
+                  "std": 5.032,
+                  "min": 70.622,
+                  "max": 86.69
+                },
+                "p90_min": {
+                  "mean": 290.717,
+                  "std": 17.694,
+                  "min": 250.744,
+                  "max": 308.643
+                },
+                "on_time_pct": {
+                  "mean": 29.234,
+                  "std": 2.358,
+                  "min": 24.92,
+                  "max": 32.4
+                }
+              },
+              "priority": {
+                "count": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                },
+                "avg_min": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                },
+                "p90_min": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                },
+                "on_time_pct": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                }
+              },
+              "gate_pickup": {
+                "count": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                },
+                "avg_min": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                },
+                "p90_min": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                },
+                "on_time_pct": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                }
+              }
+            }
+          },
+          "proposed": {
+            "avg_delivery_time_min": {
+              "mean": 37.165,
+              "std": 4.705,
+              "min": 29.093,
+              "max": 42.882
+            },
+            "p90_delivery_time_min": {
+              "mean": 93.907,
+              "std": 9.163,
+              "min": 79.835,
+              "max": 106.246
+            },
+            "on_time_rate_pct": {
+              "mean": 30.22,
+              "std": 2.422,
+              "min": 25.88,
+              "max": 34.01
+            },
+            "cost_per_order_inr": {
+              "mean": 40.174,
+              "std": 0.264,
+              "min": 39.7,
+              "max": 40.56
+            },
+            "cost_per_order_net_of_priority_fee_inr": {
+              "mean": 40.174,
+              "std": 0.264,
+              "min": 39.7,
+              "max": 40.56
+            },
+            "priority_fee_revenue_inr": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "orders_per_rider_hour": {
+              "mean": 2.946,
+              "std": 0.032,
+              "min": 2.906,
+              "max": 2.994
+            },
+            "orders_per_busy_rider_hour": {
+              "mean": 6.338,
+              "std": 0.099,
+              "min": 6.174,
+              "max": 6.487
+            },
+            "rider_utilization_pct": {
+              "mean": 46.5,
+              "std": 0.892,
+              "min": 44.82,
+              "max": 47.71
+            },
+            "avg_orders_per_trip": {
+              "mean": 1.452,
+              "std": 0.013,
+              "min": 1.433,
+              "max": 1.477
+            },
+            "avg_stops_per_trip": {
+              "mean": 1.452,
+              "std": 0.013,
+              "min": 1.433,
+              "max": 1.477
+            },
+            "gate_stops": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "gate_parcels_per_stop": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "rider_minutes_saved_by_gate_handover": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "customer_gate_collect_wait_avg_min": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "priority_share_pct": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "priority_declined_cap": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "priority_dedicated_trips": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "failed_orders": {
+              "mean": 42.8,
+              "std": 29.175,
+              "min": 0.0,
+              "max": 80.0
+            },
+            "eta_mae_min": {
+              "mean": 0.822,
+              "std": 0.044,
+              "min": 0.739,
+              "max": 0.884
+            },
+            "decision_time_mean_ms": {
+              "mean": 0.628,
+              "std": 0.069,
+              "min": 0.569,
+              "max": 0.778
+            },
+            "decision_time_max_ms": {
+              "mean": 19.392,
+              "std": 9.304,
+              "min": 10.959,
+              "max": 41.828
+            },
+            "max_concurrent_active_orders": {
+              "mean": 653.3,
+              "std": 50.79,
+              "min": 573.0,
+              "max": 719.0
+            },
+            "safety_violations": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "duplicate_assignments": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "max_rider_speed_kmph": {
+              "mean": 25.0,
+              "std": 0.0,
+              "min": 25.0,
+              "max": 25.0
+            },
+            "max_ride_minutes_since_break": {
+              "mean": 231.93,
+              "std": 1.152,
+              "min": 229.7,
+              "max": 233.3
+            },
+            "gate_codes_ops_flagged": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "delivery_by_class": {
+              "normal": {
+                "count": {
+                  "mean": 3182.4,
+                  "std": 34.679,
+                  "min": 3138.0,
+                  "max": 3234.0
+                },
+                "avg_min": {
+                  "mean": 37.165,
+                  "std": 4.705,
+                  "min": 29.093,
+                  "max": 42.882
+                },
+                "p90_min": {
+                  "mean": 93.907,
+                  "std": 9.163,
+                  "min": 79.835,
+                  "max": 106.246
+                },
+                "on_time_pct": {
+                  "mean": 30.22,
+                  "std": 2.422,
+                  "min": 25.88,
+                  "max": 34.01
+                }
+              },
+              "priority": {
+                "count": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                },
+                "avg_min": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                },
+                "p90_min": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                },
+                "on_time_pct": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                }
+              },
+              "gate_pickup": {
+                "count": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                },
+                "avg_min": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                },
+                "p90_min": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                },
+                "on_time_pct": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "min": 0.0,
+                  "max": 0.0
+                }
+              }
+            }
+          },
+          "proposed_f06": {
+            "avg_delivery_time_min": {
+              "mean": 28.237,
+              "std": 2.719,
+              "min": 24.182,
+              "max": 32.27
+            },
+            "p90_delivery_time_min": {
+              "mean": 78.097,
+              "std": 6.544,
+              "min": 65.538,
+              "max": 85.687
+            },
+            "on_time_rate_pct": {
+              "mean": 36.506,
+              "std": 2.292,
+              "min": 32.19,
+              "max": 40.25
+            },
+            "cost_per_order_inr": {
+              "mean": 39.544,
+              "std": 0.297,
+              "min": 38.92,
+              "max": 40.0
+            },
+            "cost_per_order_net_of_priority_fee_inr": {
+              "mean": 38.034,
+              "std": 0.281,
+              "min": 37.38,
+              "max": 38.39
+            },
+            "priority_fee_revenue_inr": {
+              "mean": 4812.5,
+              "std": 242.963,
+              "min": 4325.0,
+              "max": 5225.0
+            },
+            "orders_per_rider_hour": {
+              "mean": 2.946,
+              "std": 0.032,
+              "min": 2.906,
+              "max": 2.994
+            },
+            "orders_per_busy_rider_hour": {
+              "mean": 6.64,
+              "std": 0.078,
+              "min": 6.562,
+              "max": 6.803
+            },
+            "rider_utilization_pct": {
+              "mean": 44.387,
+              "std": 0.778,
+              "min": 42.74,
+              "max": 45.5
+            },
+            "avg_orders_per_trip": {
+              "mean": 1.428,
+              "std": 0.015,
+              "min": 1.405,
+              "max": 1.458
+            },
+            "avg_stops_per_trip": {
+              "mean": 1.4,
+              "std": 0.016,
+              "min": 1.382,
+              "max": 1.432
+            },
+            "gate_stops": {
+              "mean": 461.0,
+              "std": 51.653,
+              "min": 410.0,
+              "max": 590.0
+            },
+            "gate_parcels_per_stop": {
+              "mean": 1.134,
+              "std": 0.013,
+              "min": 1.117,
+              "max": 1.161
+            },
+            "rider_minutes_saved_by_gate_handover": {
+              "mean": 2033.61,
+              "std": 301.496,
+              "min": 1737.6,
+              "max": 2741.0
+            },
+            "customer_gate_collect_wait_avg_min": {
+              "mean": 14.021,
+              "std": 0.571,
+              "min": 13.23,
+              "max": 14.98
+            },
+            "priority_share_pct": {
+              "mean": 6.048,
+              "std": 0.284,
+              "min": 5.46,
+              "max": 6.46
+            },
+            "priority_declined_cap": {
+              "mean": 49.9,
+              "std": 10.587,
+              "min": 36.0,
+              "max": 73.0
+            },
+            "priority_dedicated_trips": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "failed_orders": {
+              "mean": 4.9,
+              "std": 9.082,
+              "min": 0.0,
+              "max": 24.0
+            },
+            "eta_mae_min": {
+              "mean": 0.748,
+              "std": 0.037,
+              "min": 0.686,
+              "max": 0.788
+            },
+            "decision_time_mean_ms": {
+              "mean": 0.654,
+              "std": 0.098,
+              "min": 0.532,
+              "max": 0.831
+            },
+            "decision_time_max_ms": {
+              "mean": 23.926,
+              "std": 21.646,
+              "min": 11.67,
+              "max": 87.974
+            },
+            "max_concurrent_active_orders": {
+              "mean": 564.9,
+              "std": 51.195,
+              "min": 477.0,
+              "max": 649.0
+            },
+            "safety_violations": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "duplicate_assignments": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "max_rider_speed_kmph": {
+              "mean": 25.0,
+              "std": 0.0,
+              "min": 25.0,
+              "max": 25.0
+            },
+            "max_ride_minutes_since_break": {
+              "mean": 231.58,
+              "std": 0.971,
+              "min": 230.0,
+              "max": 233.2
+            },
+            "gate_codes_ops_flagged": {
+              "mean": 10.0,
+              "std": 3.162,
+              "min": 3.0,
+              "max": 14.0
+            },
+            "delivery_by_class": {
+              "normal": {
+                "count": {
+                  "mean": 2465.9,
+                  "std": 72.626,
+                  "min": 2295.0,
+                  "max": 2562.0
+                },
+                "avg_min": {
+                  "mean": 29.513,
+                  "std": 2.864,
+                  "min": 25.058,
+                  "max": 33.903
+                },
+                "p90_min": {
+                  "mean": 79.632,
+                  "std": 6.439,
+                  "min": 66.875,
+                  "max": 86.976
+                },
+                "on_time_pct": {
+                  "mean": 33.883,
+                  "std": 2.612,
+                  "min": 28.95,
+                  "max": 38.05
+                }
+              },
+              "priority": {
+                "count": {
+                  "mean": 192.5,
+                  "std": 9.719,
+                  "min": 173.0,
+                  "max": 209.0
+                },
+                "avg_min": {
+                  "mean": 12.935,
+                  "std": 0.481,
+                  "min": 11.789,
+                  "max": 13.673
+                },
+                "p90_min": {
+                  "mean": 21.825,
+                  "std": 2.458,
+                  "min": 17.1,
+                  "max": 25.763
+                },
+                "on_time_pct": {
+                  "mean": 40.668,
+                  "std": 4.125,
+                  "min": 32.84,
+                  "max": 48.7
+                }
+              },
+              "gate_pickup": {
+                "count": {
+                  "mean": 524.1,
+                  "std": 64.121,
+                  "min": 460.0,
+                  "max": 691.0
+                },
+                "avg_min": {
+                  "mean": 27.824,
+                  "std": 3.257,
+                  "min": 23.499,
+                  "max": 32.953
+                },
+                "p90_min": {
+                  "mean": 78.503,
+                  "std": 7.879,
+                  "min": 67.382,
+                  "max": 89.312
+                },
+                "on_time_pct": {
+                  "mean": 47.237,
+                  "std": 1.949,
+                  "min": 44.35,
+                  "max": 50.1
+                }
+              }
+            }
+          }
+        },
+        "proposed_vs_baseline": {
+          "delivery_time_reduction_pct": 54.27,
+          "on_time_relative_gain_pct": 3.37,
+          "on_time_pp_gain": 0.99,
+          "cost_delta_pct": -4.14,
+          "delivery_or_ontime_pass": true,
+          "cost_not_higher_pass": true,
+          "eta_mae_under_2min_pass": true,
+          "zero_violations_pass": true,
+          "overall_ps_kpi_pass": true
+        },
+        "f06_vs_baseline": {
+          "delivery_time_reduction_pct": 65.25,
+          "on_time_relative_gain_pct": 24.88,
+          "on_time_pp_gain": 7.27,
+          "cost_delta_pct": -5.64,
+          "delivery_or_ontime_pass": true,
+          "cost_not_higher_pass": true,
+          "eta_mae_under_2min_pass": true,
+          "zero_violations_pass": true,
+          "overall_ps_kpi_pass": true
+        },
+        "f06_vs_proposed": {
+          "delivery_time_reduction_pct": 24.02,
+          "on_time_relative_gain_pct": 20.8,
+          "on_time_pp_gain": 6.29,
+          "cost_delta_pct": -1.57,
+          "delivery_or_ontime_pass": true,
+          "cost_not_higher_pass": true,
+          "eta_mae_under_2min_pass": true,
+          "zero_violations_pass": true,
+          "overall_ps_kpi_pass": true
+        },
+        "sla_breaches_avoided_by_f06": {
+          "priority_orders": {
+            "mean": 192.5,
+            "std": 9.719,
+            "min": 173.0,
+            "max": 209.0
+          },
+          "priority_breaches_avoided": {
+            "mean": 37.2,
+            "std": 5.325,
+            "min": 28.0,
+            "max": 47.0
+          },
+          "priority_new_breaches": {
+            "mean": 3.1,
+            "std": 1.513,
+            "min": 0.0,
+            "max": 5.0
+          },
+          "all_orders_breaches_avoided": {
+            "mean": 262.2,
+            "std": 13.098,
+            "min": 247.0,
+            "max": 287.0
+          },
+          "all_orders_new_breaches": {
+            "mean": 62.3,
+            "std": 10.393,
+            "min": 50.0,
+            "max": 83.0
+          }
+        }
+      }
+    },
+    "decision_latency_benchmark": {
+      "active_orders": 520,
+      "mean_ms": 2.026,
+      "p95_ms": 3.87,
+      "max_ms": 11.814,
+      "target_ms": 2000.0,
+      "pass": true
+    },
+    "source": "backend/scripts/run_scenarios_feature06.py"
   }
 }

@@ -15,6 +15,19 @@ HyperSpeed Quick Commerce optimization platform.
 - **Route optimization:** Nearest-neighbor sequencing with intra-society `gate → block → floor` tie-breaking.
 - **Gate Pickup collapse:** Multiple `GATE_PICKUP` orders in the same society merge into one `SOCIETY_GATE` stop.
 
+### Proposal 6: Priority Delivery & Society Gate Pickup (`feature/priority-gate-pickup`)
+- **Backend module:** `backend/app/gate_pickup/` · **Dashboard panel:** bottom of `/operations` (`frontend/src/features/gate-pickup/`)
+- **Feature flag:** `ENABLE_PRIORITY_GATE_PICKUP=1` (off by default; with it off nothing changes).
+- **Priority delivery:** simulated fee (₹25) booked as revenue, a rolling per-store cap (10% per 60 min), and an SLA/cost-aware choice between first drop in the next batch and a dedicated rider. Riders who would break shift, break or workload limits are never used.
+- **Society gate pickup:** gate-pickup parcels for one society become one short handover stop at the gate (0.5–1.5 min instead of 3–6 min per doorstep). Each parcel has a per-order verification code: seeded in simulation, CSPRNG plus hash-only in production, unique per gate, expiring, locked after 3 wrong attempts. The code stays valid if the order is moved to another rider.
+- **Comparison (seeds 300–309):** baseline vs proposed (no #6) vs proposed + #6 on the same simulated day, with the evening surge, rain and Feature 04 disruptions. On the surge day, proposed + #6 is **65% faster** than the baseline, with **25% more orders on time** (relative) and **5.6% lower cost per order** (PS target PASS). Details and reproduction: [docs/feature-06/README.md](docs/feature-06/README.md).
+
+```bash
+cd backend && python scripts/run_scenarios_feature06.py --seed-start 300 --num-seeds 10   # writes docs/feature-06/*
+python -m pytest tests/test_feature06_*.py -q
+ENABLE_PRIORITY_GATE_PICKUP=1 python -m uvicorn app.main:app --port 8000                     # then npm run dev in frontend/
+```
+
 ## Integration Hooks for Proposals 2–6
 
 - **Proposal 2 (Predicting Customer Needs):** `Order.source` (`LIVE | PREDICTED_REORDER`) + `ORDER_CREATED` / `BATCH_CREATED` events.
