@@ -1,0 +1,169 @@
+{
+  "dataset": {
+    "seed": 42,
+    "days": 120,
+    "min_order_date": "2026-08-15",
+    "max_order_date": "2026-12-12",
+    "customers": 3600,
+    "products": 120,
+    "dark_stores": 5,
+    "cutoff_dates": [
+      "2026-11-21",
+      "2026-11-28",
+      "2026-12-05",
+      "2026-12-09"
+    ],
+    "total_evaluated_predictions": 103963,
+    "predictions_with_observed_next_purchase": 57944
+  },
+  "next_purchase_date_metrics": {
+    "baseline_mae_days": 3.737,
+    "naive_mae_days": 6.527,
+    "baseline_acc_within_1d": 0.5108,
+    "baseline_acc_within_2d": 0.6192,
+    "naive_acc_within_1d": 0.1893,
+    "naive_acc_within_2d": 0.3378
+  },
+  "by_confidence_band": {
+    "high": {
+      "count_with_actual": 49838,
+      "mae_days": 2.506,
+      "acc_within_1d": 0.576,
+      "acc_within_2d": 0.6899,
+      "actual_48h_hit_rate_when_due": 0.6053
+    },
+    "medium": {
+      "count_with_actual": 6166,
+      "mae_days": 9.18,
+      "acc_within_1d": 0.1048,
+      "acc_within_2d": 0.1792,
+      "actual_48h_hit_rate_when_due": 0.3191
+    },
+    "low": {
+      "count_with_actual": 1940,
+      "mae_days": 18.052,
+      "acc_within_1d": 0.1253,
+      "acc_within_2d": 0.2005,
+      "actual_48h_hit_rate_when_due": 0.0562
+    }
+  },
+  "by_archetype": {
+    "bachelor_small_household": {
+      "count": 5829,
+      "mae_days": 3.376,
+      "acc_within_1d": 0.5346,
+      "acc_within_2d": 0.6512
+    },
+    "daily_milk_household": {
+      "count": 14813,
+      "mae_days": 2.542,
+      "acc_within_1d": 0.6062,
+      "acc_within_2d": 0.7202
+    },
+    "impulse_snack_buyer": {
+      "count": 6184,
+      "mae_days": 7.7,
+      "acc_within_1d": 0.1826,
+      "acc_within_2d": 0.2927
+    },
+    "large_family": {
+      "count": 8430,
+      "mae_days": 3.305,
+      "acc_within_1d": 0.5165,
+      "acc_within_2d": 0.6339
+    },
+    "monthly_essentials_stocker": {
+      "count": 4781,
+      "mae_days": 7.602,
+      "acc_within_1d": 0.293,
+      "acc_within_2d": 0.4217
+    },
+    "occasional_low_activity": {
+      "count": 397,
+      "mae_days": 3.113,
+      "acc_within_1d": 0.3048,
+      "acc_within_2d": 0.4861
+    },
+    "weekly_grocery_planner": {
+      "count": 17510,
+      "mae_days": 2.634,
+      "acc_within_1d": 0.5994,
+      "acc_within_2d": 0.6881
+    }
+  },
+  "window_classification": {
+    "baseline_24h": {
+      "precision": 0.417,
+      "recall": 0.4895,
+      "f1": 0.4504,
+      "tp": 5309,
+      "fp": 7422,
+      "fn": 5537
+    },
+    "ml_24h": {
+      "precision": 0.6467,
+      "recall": 0.2583,
+      "f1": 0.3692,
+      "tp": 2802,
+      "fp": 1531,
+      "fn": 8044
+    },
+    "naive_24h": {
+      "precision": 0.14,
+      "recall": 0.0459,
+      "f1": 0.0691,
+      "tp": 498,
+      "fp": 3060,
+      "fn": 10348
+    },
+    "baseline_48h": {
+      "precision": 0.5655,
+      "recall": 0.6349,
+      "f1": 0.5982,
+      "tp": 13615,
+      "fp": 10460,
+      "fn": 7828
+    },
+    "ml_48h": {
+      "precision": 0.671,
+      "recall": 0.541,
+      "f1": 0.599,
+      "tp": 11600,
+      "fp": 5687,
+      "fn": 9843
+    },
+    "naive_48h": {
+      "precision": 0.2806,
+      "recall": 0.1045,
+      "f1": 0.1522,
+      "tp": 2240,
+      "fp": 5744,
+      "fn": 19203
+    }
+  },
+  "demand_forecast_metrics": {
+    "horizon_24h": {
+      "wape": 0.3651,
+      "mape_positive_actuals": 0.5844,
+      "total_predicted_units": 15996.6,
+      "total_actual_units": 13729.0
+    },
+    "horizon_48h": {
+      "wape": 0.224,
+      "mape_positive_actuals": 0.4375,
+      "total_predicted_units": 27137.3,
+      "total_actual_units": 27560.0
+    }
+  },
+  "ml_challenger": {
+    "trained": true,
+    "ml_beats_baseline": true,
+    "train_samples": 11186,
+    "val_samples": 7643,
+    "baseline_f1_48h": 0.6231,
+    "ml_f1_48h": 0.6406,
+    "baseline_brier_48h": 0.1471,
+    "ml_brier_48h": 0.12,
+    "notes": "ML challenger outperformed baseline on validation F1 and Brier score."
+  }
+}
