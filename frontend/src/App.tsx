@@ -9,22 +9,13 @@ import { OrderBatchingPage } from "./features/order-batching/OrderBatchingPage";
 import { PhotoVerificationPage } from "./features/photo-verification/PhotoVerificationPage";
 import { AddressIntelligencePage } from "./features/address-intelligence/AddressIntelligencePage";
 
-export const App: React.FC = () => {
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<HomePage />} />
-          <Route path="batching" element={<OrderBatchingPage />} />
-          <Route path="predictions" element={<PredictionsDashboardPage />} />
-          <Route path="predictions/reminders" element={<CustomerRemindersPage />} />
-          <Route path="photos" element={<PhotoVerificationPage />} />
-          <Route path="addresses" element={<AddressIntelligencePage />} />
-          <Route path="operations" element={<OperationsDashboardPage />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
-  );
-};
-
+export const App: React.FC = () => <BrowserRouter><Routes><Route path="/" element={<Layout />}>
+  <Route index element={<HomePage />} />
+  <Route path="batching" element={<OrderBatchingPage />} />
+  <Route path="predictions" element={<PredictionsDashboardPage />} />
+  <Route path="predictions/reminders" element={<CustomerRemindersPage />} />
+  <Route path="photos" element={<PhotoVerificationPage />} />
+  <Route path="addresses" element={<AddressIntelligencePage />} />
+  <Route path="operations" element={<OperationsDashboardPage />} />
+</Route></Routes></BrowserRouter>;
 export default App;
