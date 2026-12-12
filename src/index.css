@@ -5,7 +5,7 @@
 :root { font-family: Manrope, Arial, sans-serif; color: #f2f2f0; background: #0d1015; font-synthesis: none; }
 body { margin: 0; min-width: 320px; }
 button, select, input { font: inherit; }
-.mono { font-family: 'DM Mono', monospace; }
+.mono { font-family: Manrope, Arial, sans-serif; font-weight: 700; letter-spacing: .08em; }
 .map-grid { background-image: linear-gradient(#252d31 1px, transparent 1px), linear-gradient(90deg, #252d31 1px, transparent 1px); background-size: 42px 42px; }
 input[type='range'] { accent-color: #ff8b3d; }
 .leaflet-container { background: #14191d; font-family: Manrope, Arial, sans-serif; }
@@ -15,3 +15,31 @@ input[type='range'] { accent-color: #ff8b3d; }
 .store-pin, .rider-pin { border: 0; background: transparent; }
 .store-pin span { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 9px; background: #17282a; border: 2px solid #67d6a4; color: #f0f4ee; box-shadow: 0 0 16px #24594a; font: 800 10px Manrope; }
 .rider-pin span { display: block; width: 8px; height: 8px; border-radius: 50%; background: #72a7ff; border: 1px solid #dbe8ff; box-shadow: 0 0 8px #72a7ff; }
+
+/* Brand system: Blinkit yellow primary, purple secondary. */
+input[type='range'] { accent-color: #f7d800; }
+[class*="bg-[#ff8b3d]"] { background-color: #f7d800 !important; }
+[class*="text-[#ff8b3d]"] { color: #f7d800 !important; }
+[class*="border-t-[#ff8b3d]"] { border-top-color: #f7d800 !important; }
+[class*="border-[#3f3026]"] { border-color: #443d16 !important; }
+[class*="text-[#ffab73]"] { color: #f7d800 !important; }
+select { appearance: none; -webkit-appearance: none; border: 1px solid #343b48; border-radius: 7px; padding: 9px 34px 9px 11px !important; background-color: #101319; background-image: linear-gradient(45deg, transparent 50%, #f7d800 50%), linear-gradient(135deg, #f7d800 50%, transparent 50%); background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
+select:focus { border-color: #f7d800; box-shadow: 0 0 0 2px rgba(247,216,0,.16); }
+.secondary-purple { color: #bda8ff; }
+
+body.theme-light { color: #20202a; background: #f5f5f7; }
+body.theme-light [class*="bg-[#0d1015]"], body.theme-light [class*="bg-[#101319]"] { background-color: #f5f5f7 !important; }
+body.theme-light [class*="bg-[#151922]"] { background-color: #ffffff !important; }
+body.theme-light [class*="bg-[#1a1f27]"], body.theme-light [class*="bg-[#101319]"] { background-color: #f1f1f5 !important; }
+body.theme-light [class*="bg-[#211e1a]"] { background: #fffbe0 !important; }
+body.theme-light [class*="text-white"], body.theme-light [class*="text-[#f6f6f3]"], body.theme-light [class*="text-[#f1f1ef]"], body.theme-light [class*="text-[#e8e9e7]"], body.theme-light [class*="text-[#eee9e3]"] { color: #20202a !important; }
+body.theme-light [class*="text-[#8b919c]"], body.theme-light [class*="text-[#878e99]"], body.theme-light [class*="text-[#7e8792]"], body.theme-light [class*="text-[#747b88]"] { color: #6d6d7b !important; }
+body.theme-light [class*="border-[#2a303b]"], body.theme-light [class*="border-[#303743]"], body.theme-light [class*="border-[#20252e]"] { border-color: #dedee7 !important; }
+body.theme-light select { background-color: #ffffff; color: #20202a; }
+body.theme-light .leaflet-container { filter: saturate(.82) brightness(1.08); }
+
+/* Softer product UI: readable labels and rounded surfaces. */
+section, select, textarea, button { border-radius: 14px !important; }
+[class*="rounded-lg"] { border-radius: 16px !important; }
+[class*="rounded border"] { border-radius: 14px !important; }
+.leaflet-container { border-radius: 14px; }
