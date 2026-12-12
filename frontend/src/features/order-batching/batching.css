@@ -119,6 +119,24 @@
   gap: 6px;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
 }
+.batching-scope .metric-card:nth-child(2) {
+  background: #222026;
+  border-color: #222026;
+  color: #fff;
+}
+.batching-scope .metric-card:nth-child(2) .metric-label,
+.batching-scope .metric-card:nth-child(2) .metric-sub {
+  color: rgba(255, 255, 255, 0.7);
+}
+.batching-scope .metric-card:nth-child(3) {
+  background: #fc3708;
+  border-color: #fc3708;
+  color: #fff;
+}
+.batching-scope .metric-card:nth-child(3) .metric-label,
+.batching-scope .metric-card:nth-child(3) .metric-sub {
+  color: rgba(255, 255, 255, 0.85);
+}
 
 .batching-scope .metric-top { display: flex; align-items: center; justify-content: space-between; }
 .batching-scope .metric-label { font-size: 12px; color: var(--muted); font-weight: 600; }
@@ -140,7 +158,7 @@
 }
 
 .batching-scope .left-col,
-.batching-scope .right-col { display: flex; flex-direction: column; gap: 14px; }
+.batching-scope .right-col { display: flex; flex-direction: column; gap: 16px; }
 
 .batching-scope .panel {
   background: var(--surface);
@@ -152,7 +170,7 @@
 
 .batching-scope .panel-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
 .batching-scope .panel-header h2,
-.batching-scope .section-title-row h2 { font-size: 15px; font-weight: 700; color: var(--text); }
+.batching-scope .section-title-row h2 { font-size: 16px; font-weight: 700; color: var(--text); }
 .batching-scope .inline-title { display: inline-flex; align-items: center; gap: 7px; }
 .batching-scope .panel-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 .batching-scope .section-title-row { display: flex; align-items: center; justify-content: space-between; }
@@ -207,9 +225,9 @@
 .batching-scope .stop-orders { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .batching-scope .order-chip { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; background: #e5e7eb; color: #374151; font-weight: 600; }
 .batching-scope .stop-eta { font-size: 10.5px; color: var(--muted); }
-.batching-scope .batch-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+.batching-scope .batch-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid #efefef; }
 .batching-scope .assigned-info { font-size: 12px; color: var(--muted); }
-.batching-scope .assigned-info strong { color: var(--text); }
+.batching-scope .assigned-info strong { color: #222026; }
 .batching-scope .empty-panel { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 48px 24px; color: var(--muted); }
 .batching-scope .empty-panel h3 { color: var(--text); font-weight: 700; }
 
@@ -222,7 +240,7 @@
 .batching-scope .modal-form input,
 .batching-scope .modal-form select { background: var(--surface-2); border: 1px solid #d1d5db; border-radius: 8px; padding: 8px 10px; color: var(--text); font-size: 13px; }
 .batching-scope .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 10px; }
-.batching-scope .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+.batching-scope .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
 
 @media (max-width: 1100px) {
   .batching-scope .metrics-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
