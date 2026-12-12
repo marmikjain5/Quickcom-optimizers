@@ -59,11 +59,11 @@ export const AddressIntelligencePage: React.FC = () => {
     <div className="space-y-6">
       <section className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
         <div className="flex items-start gap-4">
-          <div className="w-11 h-11 rounded-xl bg-violet-600 text-white flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-[#222026] text-white flex items-center justify-center shrink-0">
             <ScanLine className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-violet-600">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#FC3708]">
               Feature 05 · Rider Address Intelligence
             </div>
             <h1 className="text-2xl font-bold text-slate-900 mt-0.5">
@@ -97,7 +97,7 @@ export const AddressIntelligencePage: React.FC = () => {
           <button
             type="button"
             onClick={() => setFields(parseAddress(raw))}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-violet-600 text-white text-sm font-semibold hover:bg-violet-700 transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FC3708] text-white text-sm font-semibold hover:bg-[#E02F05] transition-colors"
           >
             <ScanLine className="w-4 h-4" />
             Parse Address
@@ -161,8 +161,8 @@ export const AddressIntelligencePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-start gap-2 rounded-xl border border-violet-200 bg-violet-50 p-3 text-xs text-violet-900">
-            <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-violet-600" />
+          <div className="flex items-start gap-2 rounded-xl border border-[#FFD1C2] bg-[#FFF1EC] p-3 text-xs text-[#222026]">
+            <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-[#FC3708]" />
             <span>
               Below 80% confidence flags the order for customer confirmation before dispatch.
               Parsed fields recover ~<strong>{(recovered * 100).toFixed(1)} pp</strong> of modeled

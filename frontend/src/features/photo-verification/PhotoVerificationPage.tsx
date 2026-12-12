@@ -64,11 +64,11 @@ export const PhotoVerificationPage: React.FC = () => {
     <div className="space-y-6">
       <section className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
         <div className="flex items-start gap-4">
-          <div className="w-11 h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-[#FC3708] text-white flex items-center justify-center shrink-0">
             <Camera className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-amber-600">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#FC3708]">
               Feature 03 · Pre-Delivery Product Evidence
             </div>
             <h1 className="text-2xl font-bold text-slate-900 mt-0.5">
@@ -115,7 +115,7 @@ export const PhotoVerificationPage: React.FC = () => {
               Barcode Link
             </div>
             <div className="mt-1 flex items-center gap-2 text-base font-bold text-slate-900 font-mono">
-              <ScanBarcode className="w-5 h-5 text-amber-600" />
+              <ScanBarcode className="w-5 h-5 text-[#FC3708]" />
               {selected.barcode}
             </div>
             <div className="text-xs text-slate-500 mt-1">
@@ -139,7 +139,7 @@ export const PhotoVerificationPage: React.FC = () => {
               />
             ) : (
               <div className="px-4">
-                <ImagePlus className="w-7 h-7 mx-auto mb-2 text-amber-600" />
+                <ImagePlus className="w-7 h-7 mx-auto mb-2 text-[#FC3708]" />
                 <div className="text-sm font-semibold text-slate-800">
                   Upload or take pack-out photo
                 </div>
@@ -209,7 +209,7 @@ export const PhotoVerificationPage: React.FC = () => {
               <button
                 type="button"
                 onClick={verifyComplaint}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 text-white text-sm font-semibold hover:bg-amber-700 transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#222026] text-white text-sm font-semibold hover:bg-[#FC3708] transition-colors"
               >
                 <ClipboardCheck className="w-4 h-4" />
                 Verify Against Dispatch Photo
@@ -260,7 +260,7 @@ export const PhotoVerificationPage: React.FC = () => {
                   key={`${ev}-${i}`}
                   className="flex items-center gap-2 text-xs text-slate-700 bg-slate-50 rounded-lg px-3 py-2 border border-slate-200"
                 >
-                  <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
+                  <span className="w-2 h-2 rounded-full bg-[#FC3708] shrink-0" />
                   {ev}
                 </li>
               ))}
