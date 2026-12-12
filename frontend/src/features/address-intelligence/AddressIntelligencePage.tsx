@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { CheckCircle2, MapPin, ScanLine, AlertCircle } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { CheckCircle2, MapPin, ScanLine, AlertCircle, LoaderCircle } from "lucide-react";
 
 type AddressFields = {
   society: string;
@@ -7,7 +7,12 @@ type AddressFields = {
   floor: string;
   flat: string;
   landmark: string;
+  tower?: string;
+  locality?: string;
+  city?: string;
+  pincode?: string;
   confidence: number;
+  needs_confirmation?: boolean;
 };
 
 const EVIDENCE = {
@@ -52,6 +57,37 @@ export const AddressIntelligencePage: React.FC = () => {
     "Prestige Lakeside Habitat, Block B, 3rd Floor, Flat 302, near clubhouse, Varthur, Bengaluru"
   );
   const [fields, setFields] = useState<AddressFields>(() => parseAddress(raw));
+  const [busy, setBusy] = useState(false);
+  const [modelReady, setModelReady] = useState<boolean | null>(null);
+  const [providerLabel, setProviderLabel] = useState("Checking parser status…");
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch("/api/address-intelligence/status").then(r => r.json()).then(data => {
+      setModelReady(Boolean(data.available));
+      setProviderLabel(data.grok_configured
+        ? `Grok · ${data.model} · Ollama fallback ${data.ollama_installed ? "ready" : "not running"}`
+        : data.ollama_installed
+          ? `Ollama fallback · ${data.model} · add XAI_API_KEY for Grok`
+          : "Grok key missing · Ollama fallback unavailable");
+    }).catch(() => { setModelReady(false); setProviderLabel("Parser status unavailable"); });
+  }, []);
+
+  const runModel = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      const response = await fetch("/api/address-intelligence/parse", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ address: raw }) });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || "Address parsing failed");
+      setFields(data.fields);
+      setModelReady(true);
+      setProviderLabel(`Parsed with ${data.source === "grok" ? "Grok" : "Ollama fallback"} · ${data.model}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not reach the address parsing providers");
+      setModelReady(false);
+    } finally { setBusy(false); }
+  };
   const baselineRisk = EVIDENCE.wrongPinRate * EVIDENCE.unlocatableRate;
   const recovered = baselineRisk * EVIDENCE.assistRecoveryAssumption;
 
@@ -85,6 +121,9 @@ export const AddressIntelligencePage: React.FC = () => {
               Input / Customer Address
             </div>
             <h2 className="text-base font-bold text-slate-900 mt-0.5">Paste a delivery address</h2>
+            <div className={`mt-2 inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${modelReady ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800"}`}>
+              {modelReady === null ? "Checking parser…" : providerLabel}
+            </div>
           </div>
 
           <textarea
@@ -96,20 +135,22 @@ export const AddressIntelligencePage: React.FC = () => {
 
           <button
             type="button"
-            onClick={() => setFields(parseAddress(raw))}
+            onClick={runModel}
+            disabled={busy || raw.trim().length < 5}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FC3708] text-white text-sm font-semibold hover:bg-[#E02F05] transition-colors"
           >
-            <ScanLine className="w-4 h-4" />
-            Parse Address
+            {busy ? <LoaderCircle className="w-4 h-4 animate-spin" /> : <ScanLine className="w-4 h-4" />}
+            {busy ? "Parsing address…" : "Parse address"}
           </button>
+          {error && <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{error}</p>}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-            {ITEMS.map(([key, label]) => (
+            {[...ITEMS, ["city", "City"], ["pincode", "PIN code"] as const].map(([key, label]) => (
               <div key={key} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                   {label}
                 </div>
-                <div className="text-sm font-semibold text-slate-900 mt-0.5">{fields[key]}</div>
+                <div className="text-sm font-semibold text-slate-900 mt-0.5">{fields[key as keyof AddressFields] || "Not detected"}</div>
               </div>
             ))}
           </div>
@@ -137,7 +178,7 @@ export const AddressIntelligencePage: React.FC = () => {
 
           <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 space-y-3">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-800">
-              {fields.confidence >= 80 ? (
+              {fields.confidence >= 80 && !fields.needs_confirmation ? (
                 <>
                   <CheckCircle2 className="w-4 h-4" /> Verified Delivery Location
                 </>
@@ -149,13 +190,13 @@ export const AddressIntelligencePage: React.FC = () => {
               )}
             </div>
             <div className="space-y-2">
-              {ITEMS.map(([key, label]) => (
+              {[...ITEMS, ["tower", "Tower"], ["locality", "Locality"], ["city", "City"], ["pincode", "PIN code"] as const].map(([key, label]) => (
                 <div
                   key={key}
                   className="flex justify-between text-sm border-b border-emerald-200/70 pb-1.5 last:border-b-0 last:pb-0"
                 >
                   <span className="text-emerald-800/80">{label}</span>
-                  <span className="font-semibold text-slate-900">{fields[key]}</span>
+                  <span className="font-semibold text-slate-900">{fields[key as keyof AddressFields] || "Not detected"}</span>
                 </div>
               ))}
             </div>

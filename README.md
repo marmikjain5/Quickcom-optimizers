@@ -55,6 +55,22 @@ npm run dev:frontend
 npm run build
 ```
 
+## Delivery Address Intelligence (Grok with Ollama fallback)
+
+Address parsing uses the xAI API as its primary provider and automatically falls back to Ollama if the API key is absent or Grok cannot be reached / returns an invalid response. The API key stays on the backend and must be configured as a secret in the deployment environment; never add a real key to the frontend or commit it.
+
+Backend environment variables (see [`backend/.env.example`](backend/.env.example)):
+
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `XAI_API_KEY` | xAI API bearer key; enables Grok primary | unset |
+| `GROK_MODEL` | Grok model used for parsing | `grok-4.7` |
+| `GROK_BASE_URL` | xAI API base URL | `https://api.x.ai/v1` |
+| `OLLAMA_URL` | Local Ollama endpoint for fallback | `http://127.0.0.1:11434` |
+| `OLLAMA_MODEL` | Local fallback model | `qwen2.5:1.5b` |
+
+For local development, set these variables in the backend process environment (or load them from a local, untracked `.env` file), then start Ollama and pull `qwen2.5:1.5b` for fallback. In deployment, set `XAI_API_KEY` in the host's secret/environment settings. `GET /api/address-intelligence/status` reports provider configuration and fallback readiness; `POST /api/address-intelligence/parse` returns which provider handled the request.
+
 ## Key API Endpoints (`/api/v1`)
 - `GET /health`
 - `GET /dark-stores`
