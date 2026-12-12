@@ -1,52 +1,75 @@
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
 
-.batching-scope .leaflet-batching-map { height: 410px; }
-.batching-scope .batch-leaflet { width: 100%; height: 100%; border-radius: 11px; z-index: 0; }
-.batching-scope .batch-store-marker { border: 0; background: transparent; }
-.batching-scope .batch-store-marker span { display: grid; place-items: center; width: 34px; height: 34px; border: 2px solid #1a1a1a; border-radius: 11px; background: #f8cb46; color: #1a1a1a; box-shadow: 0 2px 9px #0004; font-size: 11px; font-weight: 800; }
-.batching-scope .leaflet-popup-content-wrapper, .batching-scope .leaflet-popup-tip { border-radius: 12px; }
+@theme {
+  --font-sans: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-brand: #FC3708;
+  --color-brand-hover: #E02F05;
+  --color-ink: #222026;
+  --color-stone: #D8DBDB;
+  --color-canvas: #F3F4F4;
+}
 
 :root {
-  --brand-yellow: #F8CB46;
-  --brand-yellow-hover: #EAB308;
-  --brand-yellow-soft: #FEF9C3;
-  --brand-yellow-border: #FDE047;
-  --brand-ink: #1A1A1A;
-
-  --brand-purple: #6D28D9;
-  --brand-purple-hover: #5B21B6;
-  --brand-purple-soft: #F3E8FF;
-  --brand-purple-border: #DDD6FE;
-
-  --surface-page: #F7F8FA;
-  --surface-card: #FFFFFF;
-  --surface-subtle: #F3F4F6;
-  --border-subtle: #E5E7EB;
+  --hs-orange: #FC3708;
+  --hs-orange-hover: #E02F05;
+  --hs-ink: #222026;
+  --hs-stone: #D8DBDB;
+  --hs-canvas: #F3F4F4;
+  --hs-surface: #FFFFFF;
+  --hs-muted: #76767E;
+  --hs-border: #E5E7E7;
 }
 
 @layer base {
   html,
   body {
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background-color: var(--surface-page);
-    color: var(--brand-ink);
+    font-family: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--hs-canvas);
+    color: var(--hs-ink);
   }
 }
 
-@keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
+/* Batching Leaflet map sizing & marker */
+.batching-scope .leaflet-batching-map {
+  height: 410px;
+}
+.batching-scope .batch-leaflet {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  z-index: 0;
+}
+.batching-scope .batch-store-marker {
+  border: 0;
+  background: transparent;
+}
+.batching-scope .batch-store-marker span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid #ffffff;
+  border-radius: 11px;
+  background: #222026;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(34, 32, 38, 0.35);
+  font-size: 11px;
+  font-weight: 800;
+}
+.batching-scope .leaflet-popup-content-wrapper,
+.batching-scope .leaflet-popup-tip {
+  border-radius: 12px;
 }
 
-.pyramid-float {
-  animation: floatSlow 5.5s ease-in-out infinite;
-}
-
-.pyramid-float:hover {
-  animation-play-state: paused;
-}
+/* Harmonize sub-page Tailwind accents with the Archivo + #FC3708 / #222026 identity */
+.hs-content .bg-indigo-600 { background-color: #222026; }
+.hs-content .hover\:bg-indigo-700:hover { background-color: #FC3708; }
+.hs-content .text-indigo-600,
+.hs-content .text-indigo-700 { color: #FC3708; }
+.hs-content .bg-indigo-50 { background-color: #FFF1EC; }
+.hs-content .border-indigo-200 { border-color: #FFD1C2; }
+.hs-content .bg-emerald-600 { background-color: #FC3708; }
+.hs-content .hover\:bg-emerald-700:hover { background-color: #E02F05; }
+.hs-content .rounded-2xl { border-radius: 20px; }
+.hs-content .rounded-xl { border-radius: 14px; }
