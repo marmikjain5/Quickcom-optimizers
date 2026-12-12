@@ -4,6 +4,7 @@ import { deliveryApi } from "../api";
 import { AnalyticsAndScenarios } from "../components/AnalyticsAndScenarios";
 import { DeliveryMap } from "../components/DeliveryMap";
 import { DisruptionsAndReassign } from "../components/DisruptionsAndReassign";
+import { GatePickupPanel } from "../../gate-pickup/GatePickupPanel";
 import type {
   ActiveDelivery,
   EvaluateReassignmentResponse,
@@ -346,6 +347,9 @@ export const OperationsDashboardPage: React.FC = () => {
             onInjectIncident={handleInjectIncident}
             onRunScenarioCompare={handleRunScenarioCompare}
           />
+
+          {/* Feature 06: Priority Delivery & Society Gate Pickup */}
+          <GatePickupPanel storeId={selectedStoreId} />
         </>
       )}
     </div>
