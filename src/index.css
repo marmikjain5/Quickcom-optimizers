@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
+
+:root { font-family: Manrope, Arial, sans-serif; color: #f2f2f0; background: #0d1015; font-synthesis: none; }
+body { margin: 0; min-width: 320px; }
+button, select, input { font: inherit; }
+.mono { font-family: 'DM Mono', monospace; }
+.map-grid { background-image: linear-gradient(#252d31 1px, transparent 1px), linear-gradient(90deg, #252d31 1px, transparent 1px); background-size: 42px 42px; }
+input[type='range'] { accent-color: #ff8b3d; }
+.leaflet-container { background: #14191d; font-family: Manrope, Arial, sans-serif; }
+.leaflet-control-zoom a { background: #151922 !important; color: #f2f2f0 !important; border-color: #2a303b !important; }
+.leaflet-control-attribution { background: rgba(13,16,21,.82) !important; color: #8b919c !important; }
+.leaflet-control-attribution a { color: #ffab73 !important; }
+.store-pin, .rider-pin { border: 0; background: transparent; }
+.store-pin span { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 9px; background: #17282a; border: 2px solid #67d6a4; color: #f0f4ee; box-shadow: 0 0 16px #24594a; font: 800 10px Manrope; }
+.rider-pin span { display: block; width: 8px; height: 8px; border-radius: 50%; background: #72a7ff; border: 1px solid #dbe8ff; box-shadow: 0 0 8px #72a7ff; }
