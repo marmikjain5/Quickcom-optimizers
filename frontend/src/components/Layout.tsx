@@ -1,13 +1,15 @@
 import React from "react";
 import { NavLink, Outlet } from "react-router-dom";
-import { BarChart3, BellRing, Home, Layers, Navigation, Zap } from "lucide-react";
+import { BarChart3, BellRing, Camera, Home, Layers, Navigation, ScanLine, Zap } from "lucide-react";
 
 const navItems = [
-  { to: "/", label: "Platform Home", icon: Home, end: true },
-  { to: "/batching", label: "Order Batching", icon: Layers, end: false },
-  { to: "/predictions", label: "Needs & Demand Dashboard", icon: BarChart3, end: true },
-  { to: "/predictions/reminders", label: "Customer Reminders", icon: BellRing, end: false },
-  { to: "/operations", label: "Delivery Recovery", icon: Navigation, end: false },
+  { to: "/", label: "Home", icon: Home, end: true },
+  { to: "/batching", label: "Batching", icon: Layers, end: false },
+  { to: "/predictions", label: "Demand", icon: BarChart3, end: true },
+  { to: "/predictions/reminders", label: "Reminders", icon: BellRing, end: false },
+  { to: "/photos", label: "Photos", icon: Camera, end: false },
+  { to: "/addresses", label: "Addresses", icon: ScanLine, end: false },
+  { to: "/operations", label: "Delivery & Gate", icon: Navigation, end: false },
 ];
 
 export const Layout: React.FC = () => {
@@ -24,7 +26,7 @@ export const Layout: React.FC = () => {
                 HyperSpeed Quick Commerce
               </div>
               <div className="text-xs text-slate-500">
-                CODERED&apos;26 · Features 01, 02 &amp; 04 Operations Platform
+                CODERED&apos;26 · All 6 Features Operations Platform
               </div>
             </div>
           </div>

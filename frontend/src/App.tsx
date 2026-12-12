@@ -6,6 +6,8 @@ import { PredictionsDashboardPage } from "./features/predictions/pages/Predictio
 import { CustomerRemindersPage } from "./features/predictions/pages/CustomerRemindersPage";
 import { OperationsDashboardPage } from "./features/delivery/pages/OperationsDashboardPage";
 import { OrderBatchingPage } from "./features/order-batching/OrderBatchingPage";
+import { PhotoVerificationPage } from "./features/photo-verification/PhotoVerificationPage";
+import { AddressIntelligencePage } from "./features/address-intelligence/AddressIntelligencePage";
 
 export const App: React.FC = () => {
   return (
@@ -16,6 +18,8 @@ export const App: React.FC = () => {
           <Route path="batching" element={<OrderBatchingPage />} />
           <Route path="predictions" element={<PredictionsDashboardPage />} />
           <Route path="predictions/reminders" element={<CustomerRemindersPage />} />
+          <Route path="photos" element={<PhotoVerificationPage />} />
+          <Route path="addresses" element={<AddressIntelligencePage />} />
           <Route path="operations" element={<OperationsDashboardPage />} />
         </Route>
       </Routes>
