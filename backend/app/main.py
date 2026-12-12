@@ -26,7 +26,7 @@ app.add_middleware(
 )
 
 
-@app.get("/health", tags=["Platform"])
+@app.api_route("/health", methods=["GET", "HEAD"], tags=["Platform"])
 def health_check():
     return {"status": "ok", "service": settings.app_name}
 
@@ -43,7 +43,7 @@ if FRONTEND_DIST.is_dir():
     if assets_dir.is_dir():
         app.mount("/assets", StaticFiles(directory=assets_dir), name="assets")
 
-    @app.get("/{full_path:path}", include_in_schema=False)
+    @app.api_route("/{full_path:path}", methods=["GET", "HEAD"], include_in_schema=False)
     def serve_spa(full_path: str):
         if full_path.startswith(("api/", "ws/")):
             raise HTTPException(status_code=404, detail="Not found")
