@@ -8,11 +8,9 @@ import { OperationsDashboardPage } from "./features/delivery/pages/OperationsDas
 import { OrderBatchingPage } from "./features/order-batching/OrderBatchingPage";
 import { PhotoVerificationPage } from "./features/photo-verification/PhotoVerificationPage";
 import { AddressIntelligencePage } from "./features/address-intelligence/AddressIntelligencePage";
-import { SimulationPage } from "./features/predictions/pages/SimulationPage";
 
 export const App: React.FC = () => <BrowserRouter><Routes><Route path="/" element={<Layout />}>
   <Route index element={<HomePage />} />
-  <Route path="simulation" element={<SimulationPage />} />
   <Route path="batching" element={<OrderBatchingPage />} />
   <Route path="predictions" element={<PredictionsDashboardPage />} />
   <Route path="predictions/reminders" element={<CustomerRemindersPage />} />
