@@ -4,6 +4,7 @@ import {
   BarChart3,
   BellRing,
   Camera,
+  Gauge,
   LayoutGrid,
   Layers,
   Menu,
@@ -15,6 +16,7 @@ import {
 
 const navItems = [
   { to: "/", label: "Overview", group: "Ops", icon: LayoutGrid, end: true },
+  { to: "/simulation", label: "Simulation", group: "Ops", icon: Gauge, end: true },
   { to: "/batching", label: "Order Batching", group: "Dispatch", icon: Layers, end: false },
   { to: "/operations", label: "Delivery & Gate", group: "Dispatch", icon: Navigation, end: false },
   { to: "/predictions", label: "Demand & Stock", group: "Inventory", icon: BarChart3, end: true },
@@ -25,6 +27,7 @@ const navItems = [
 
 const ROUTE_TITLES: Record<string, { title: string; subtitle: string }> = {
   "/": { title: "HyperSpeed Ops", subtitle: "Live quick-commerce command center" },
+  "/simulation": { title: "Simulation", subtitle: "Baseline and predictive operations scenarios" },
   "/batching": { title: "Order Batching", subtitle: "Feature 01 · Combining nearby orders" },
   "/predictions": { title: "Demand & Restock", subtitle: "Feature 02 · Predictive inventory" },
   "/predictions/reminders": { title: "Customer Reminders", subtitle: "Feature 02 · Opt-in reorders" },
